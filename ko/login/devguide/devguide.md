@@ -634,8 +634,8 @@ https://nid.naver.com/oauth2/jwks
 | redirect_uri |string |Y |- |애플리케이션을 등록 시 입력한 Callback URL 값으로 URL 인코딩을 적용한 값 |
 | state |string |N |- |사이트 간 요청 위조(cross-site request forgery) 공격을 방지하기 위해 애플리케이션에서 생성한 상태 토큰값으로 URL 인코딩을 적용한 값을 사용 |
 | scope |string |Y |- | 'openid' scope 필수|
-|code_challenge|string|N|-|해시처리된 PKCE value, 생성 방법은 3.5.8 참고|
-|code_challenge_method|string|N|-|PKCE 알고리즘으로 'S256'만 지원, code_challenge 전달 시 필수|
+|code_challenge|string|N|-|해시처리된 PKCE value, 생성 방법은 3.5.8 참고<br>네이버 로그인 SDK 6.0 이상으로 연동하는 경우 필수|
+|code_challenge_method|string|N|-|PKCE 알고리즘으로 'S256'만 지원, code_challenge 전달 시 필수<br>네이버 로그인 SDK 6.0 이상으로 연동하는 경우 필수|
 |nonce|string|N|-|재전송 공격(replay attack)을 방지하기 위해 애플리케이션에서 생성한 임의의 문자열로, 전달한 값이 ID 토큰의 nonce 클레임에 그대로 담기므로 애플리케이션은 ID 토큰 검증 시 이 값을 비교하여 사용|
 
 ***요청문 샘플***
