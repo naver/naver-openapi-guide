@@ -634,7 +634,7 @@ https://nid.naver.com/oauth2/jwks
 | redirect_uri |string |Y |- |애플리케이션을 등록 시 입력한 Callback URL 값으로 URL 인코딩을 적용한 값 |
 | state |string |N |- |사이트 간 요청 위조(cross-site request forgery) 공격을 방지하기 위해 애플리케이션에서 생성한 상태 토큰값으로 URL 인코딩을 적용한 값을 사용 |
 | scope |string |Y |- | 'openid' scope 필수|
-|code_challenge|string|N|-|해시처리된 PKCE value|
+|code_challenge|string|N|-|해시처리된 PKCE value, 생성 방법은 3.5.8 참고|
 |code_challenge_method|string|N|-|PKCE 알고리즘으로 'S256'만 지원, code_challenge 전달 시 필수|
 |nonce|string|N|-|재전송 공격(replay attack)을 방지하기 위해 애플리케이션에서 생성한 임의의 문자열로, 전달한 값이 ID 토큰의 nonce 클레임에 그대로 담기므로 애플리케이션은 ID 토큰 검증 시 이 값을 비교하여 사용|
 
@@ -643,39 +643,6 @@ https://nid.naver.com/oauth2/jwks
 ```text
 https://nid.naver.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&state=STATE_STRING&redirect_uri=CALLBACK_URL&scope=openid&code_challenge=CODE_CHALLENGE&code_challenge_method=S256&nonce=NONCE_STRING
 ```
-
-***PKCE 적용 가이드***
-
-PKCE(Proof Key for Code Exchange, RFC 7636)는 인증 코드(code)가 탈취되더라도 인증을 요청한 애플리케이션만 접근 토큰을 발급받을 수 있도록 보호하는 방식입니다.<br/>
-Client secret을 안전하게 보관하기 어려운 모바일 앱이나 브라우저에서 동작하는 애플리케이션은 PKCE를 적용하는 것을 권장합니다.
-
-PKCE는 다음 순서로 적용합니다.
-
-1. 로그인 인증 요청마다 애플리케이션에서 임의의 문자열인 code_verifier를 새로 생성합니다. code_verifier는 영문 대소문자, 숫자, 특수문자 `-`, `.`, `_`, `~`로 구성한 43자 이상 128자 이하의 문자열이며, 암호학적으로 안전한 난수로 생성해야 합니다.
-2. code_verifier를 SHA-256으로 해시한 뒤, 패딩(`=`)이 없는 Base64 URL 인코딩을 적용하여 code_challenge를 생성합니다.
-3. 로그인 인증 요청에 code_challenge와 code_challenge_method를 함께 전달합니다. code_challenge_method는 'S256'만 지원하며, code_challenge를 전달할 때에는 code_challenge_method도 반드시 함께 전달해야 합니다.
-4. code_verifier는 접근 토큰 발급 요청까지 애플리케이션 내부에 보관합니다. code_verifier를 로그인 인증 요청이나 Callback URL에 노출해서는 안 됩니다.
-5. 접근 토큰 발급 요청(3.5.6)에 보관해 둔 code_verifier를 전달합니다. 로그인 인증 요청에 code_challenge를 전달했다면 code_verifier는 필수이며, 값이 없거나 code_challenge와 일치하지 않으면 접근 토큰이 발급되지 않습니다.
-
-***code_challenge 생성 샘플***
-
-```java
-SecureRandom secureRandom = new SecureRandom();
-byte[] randomBytes = new byte[32];
-secureRandom.nextBytes(randomBytes);
-String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
-
-MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
-byte[] digest = sha256.digest(codeVerifier.getBytes(StandardCharsets.US_ASCII));
-String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(digest);
-```
-
-생성한 값은 다음 예시로 검증할 수 있습니다.
-
-|항목 |값 |
-|:--:|-----|
-|code_verifier |dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk |
-|code_challenge |E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM |
 
 ### 3.5.5 네이버 로그인 연동 결과 Callback 정보
 
@@ -783,6 +750,43 @@ id_token에 담기는 클레임 목록은 OIDC configuration 정보(3.5.2)의 `c
 * aud 값이 애플리케이션의 Client ID와 같은지 확인합니다.
 * exp 값으로 토큰이 만료되지 않았는지 확인합니다.
 * 인증 요청에 nonce를 전달했다면 nonce 값이 전달한 값과 같은지 확인합니다.
+
+### 3.5.8 코드 연동 가이드
+
+#### (1) code_verifier, code_challenge 생성 예시
+
+***PKCE 적용 가이드***
+
+PKCE(Proof Key for Code Exchange, RFC 7636)는 인증 코드(code)가 탈취되더라도 인증을 요청한 애플리케이션만 접근 토큰을 발급받을 수 있도록 보호하는 방식입니다.<br/>
+Client secret을 안전하게 보관하기 어려운 모바일 앱이나 브라우저에서 동작하는 애플리케이션은 PKCE를 적용하는 것을 권장합니다.
+
+PKCE는 다음 순서로 적용합니다.
+
+1. 로그인 인증 요청마다 애플리케이션에서 임의의 문자열인 code_verifier를 새로 생성합니다. code_verifier는 영문 대소문자, 숫자, 특수문자 `-`, `.`, `_`, `~`로 구성한 43자 이상 128자 이하의 문자열이며, 암호학적으로 안전한 난수로 생성해야 합니다.
+2. code_verifier를 SHA-256으로 해시한 뒤, 패딩(`=`)이 없는 Base64 URL 인코딩을 적용하여 code_challenge를 생성합니다.
+3. 로그인 인증 요청에 code_challenge와 code_challenge_method를 함께 전달합니다. code_challenge_method는 'S256'만 지원하며, code_challenge를 전달할 때에는 code_challenge_method도 반드시 함께 전달해야 합니다.
+4. code_verifier는 접근 토큰 발급 요청까지 애플리케이션 내부에 보관합니다. code_verifier를 로그인 인증 요청이나 Callback URL에 노출해서는 안 됩니다.
+5. 접근 토큰 발급 요청(3.5.6)에 보관해 둔 code_verifier를 전달합니다. 로그인 인증 요청에 code_challenge를 전달했다면 code_verifier는 필수이며, 값이 없거나 code_challenge와 일치하지 않으면 접근 토큰이 발급되지 않습니다.
+
+***code_challenge 생성 샘플***
+
+```java
+SecureRandom secureRandom = new SecureRandom();
+byte[] randomBytes = new byte[32];
+secureRandom.nextBytes(randomBytes);
+String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
+
+MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+byte[] digest = sha256.digest(codeVerifier.getBytes(StandardCharsets.US_ASCII));
+String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(digest);
+```
+
+생성한 값은 다음 예시로 검증할 수 있습니다.
+
+|항목 |값 |
+|:--:|-----|
+|code_verifier |dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk |
+|code_challenge |E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM |
 
 ## 3.6 네이버의 로그인오픈 API의 이용
 로그인을 해야 사용할 수 있는 네이버의 다양한 오픈 API들을 사용할 수 있습니다. 여기에서는 그 중 주요 세 가지 로그인 오픈 API 에 대해 설명합니다.
