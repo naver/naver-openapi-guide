@@ -4,13 +4,13 @@
 네아로SDK는 서드파티 애플리케이션에서 네이버 로그인이 제공하는 로그인, 로그아웃, 토큰 관리 등의 기능을 쉽게 구현할 수 있게 합니다.
 <div class="con">
     <div class="buttons2">
-        <a class="btn_b_hi3" href="https://github.com/naver/naveridlogin-sdk-android">라이브러리 및 샙플앱 보기 &gt;</a>
+        <a class="btn_b_hi3" href="https://github.com/naver/naveridlogin-sdk-android">라이브러리 및 샘플앱 보기 &gt;</a>
         <a class="btn_b_hi3" href="https://github.com/naver/naveridlogin-sdk-android/issues">이슈 등록 &gt;</a>
         <a class="btn_b_hi3" href="https://developers.naver.com/apps/#/register?api=nvlogin">오픈 API 이용 신청 &gt;</a>
     </div>
 </div>
 
-라이브러리 및 샘플앱 보기를 통해 소스코드를 확인할 수 있습니다. 문의사항이 있다면 Github Issue를 등록주세요.
+라이브러리 및 샘플앱 보기를 통해 소스코드를 확인할 수 있습니다. 문의사항이 있다면 Github Issue를 등록해주세요.
 
 '네이버 아이디로 로그인'을 구현하기 전 오픈 API 이용 신청을 먼저 진행해주세요.
 
@@ -234,8 +234,8 @@ binding.buttonOAuthLoginImg.setOAuthLogin(nidLoginCallback, setOf(NidScope.Profi
 
 > **주의: 접근 토큰 재발급 관련** <br/>
 >
-> 네아로SDK v6.0.0부터 갱신 토큰(refresh token)을 발급하지 않습니다.<br/>
-> 접근토큰은 일정 시간(1시간)이 지나면 만료되기 때문에 만료시간이 지난 경우 `requestLogin()` 을 재호출해서 access token을 새로 발급받아야 합니다.<br/>
+> 네아로SDK는 v6.0.0부터 갱신 토큰(refresh token)을 사용하지 않습니다.<br/>
+> 접근 토큰 만료시간이 지난 경우, `requestLogin()` 을 재호출해서 access token을 새로 발급받아야 합니다.<br/>
 > `requestLogin()` 성공 시 매개변수로 넣은 `NidLoginCallback` 객체의 `onSuccess()` 메소드로 전달되는 `LoginResult`에서 access token을 얻을 수 있습니다. <br/>
 > 갱신 토큰을 사용하고자 한다면 [2.2.4. requestAuthorizationCode() 메서드를 이용한 인가 코드 요청](#2-2-4--requestauthorizationcode-메서드를-이용한-인가-코드-요청) 참고 부탁드립니다.
 
@@ -340,7 +340,8 @@ ID 토큰에 담길 nonce를 직접 지정하려면 `nonce` 파라미터를 전�
 
 #### 2.2.4. requestAuthorizationCode() 메서드를 이용한 인가 코드 요청
 `NidOAuth.requestAuthorizationCode()` 메서드를 사용하면 네아로SDK는 인가 코드(authorization code) 발급까지만 진행합니다.
-갱신 토큰(refresh token)이 필요하면 받은 인가 코드로 서버와 같은 안전한 환경에서 [접근 토큰 발급 요청](https://developers.naver.com/docs/login/devguide/devguide.md#3-5-6-%EC%A0%91%EA%B7%BC-%ED%86%A0%ED%81%B0-%EB%B0%9C%EA%B8%89-%EC%9A%94%EC%B2%AD)을 호출하는 것을 권장합니다.
+
+네아로SDK v6.0.0부터는 갱신 토큰(refresh token)으로 접근 토큰을 갱신하는 기능을 제공하지 않습니다. 로그인할 때만 접근 토큰을 사용한다면 [2.2.2. requestLogin() 메서드를 이용한 로그인](#2-2-2--requestlogin-메서드를-이용한-로그인)을 사용합니다. 로그인 이후에도 네이버 오픈 API 호출 등으로 접근 토큰이 계속 필요한 서비스라면, `requestAuthorizationCode()`로 인가 코드를 받은 뒤 애플리케이션 서버에서 네아로 서버로 접근 토큰 발급을 요청합니다. 자세한 내용은 [네아로 로그인 개발 API 가이드](https://developers.naver.com/docs/login/devguide/devguide.md) 참고 부탁드립니다.
 
 네아로SDK는 토큰을 발급하거나 저장하지 않기 때문에 이 방법으로 로그인한 경우에는 `NidOAuth.getAccessToken()`이 null을 반환합니다.
 
@@ -378,8 +379,8 @@ intent?.let { launcher.launch(it) }
 | 값 | 설명 |
 |:--|:--|
 | authorizationCode | 발급된 인가 코드로 토큰 발급 요청 시 `code`로 전송합니다. |
-| codeVerifier | 인가 요청에 사용한 PKCE code_verifier로 토큰 발급 요청 시 함께 전송합니다. |
-| redirectUri | 인가 요청에 사용한 redirect_uri로 토큰 발급 요청 시 같은 값을 전송합니다. |
+| codeVerifier | 인가 요청에 사용한 PKCE code_verifier로 토큰 발급 요청 시 `code_verifier`로 전송합니다. |
+| redirectUri | 인가 요청에 사용한 redirect_uri로 토큰 발급 요청 시 같은 값을 `redirect_uri`로 전송합니다. |
 | nonce | scope에 `NidScope.OpenID`를 포함한 경우에만 값이 있습니다. ID 토큰의 nonce와 대조할 때 사용합니다. |
 
 ### 2.3. 접근 토큰 얻기
@@ -659,8 +660,8 @@ NidOAuth.initialize(
 ```
 
 > **주의** <br/>
-> `redirectUri`가 [3.3.1](#3-3-1--개발자센터에-앱-링크-주소-등록)의 조건을 만족하지 않으면 앱 링크를 사용하지 않고 커스텀 스킴으로 로그인 결과를 받습니다. <br/>
-> 로그 설정을 활성화하면 logcat에서 `invalid redirectUri` 로그를 확인할 수 있습니다.
+> `redirectUri`가 [3.3.1](#3-3-1--개발자센터에-앱-링크-주소-등록)의 조건을 만족하지 않으면 앱 링크를 사용하지 않습니다. 로그 설정을 활성화하면 logcat에서 `invalid redirectUri` 로그를 확인할 수 있습니다. <br/>
+> 조건을 만족하더라도 개발자센터에 등록하지 않은 주소를 전달하면 서버에서 오류가 발생합니다.
 
 앱 링크가 정상적으로 설정되었는지 검증을 위해서는 [Android 앱 링크 확인](https://developer.android.com/training/app-links/verify-android-applinks) 공식 가이드 참고 부탁드립니다. 
 
@@ -976,7 +977,7 @@ fun initialize(
 |context|Context|Y|내부 저장소를 초기화 할 때 사용할 Context 객체|
 |clientId|String|Y|애플리케이션 등록 후 발급받은 클라이언트 아이디|
 |clientName|String|Y|네이버 앱의 로그인 화면에 표시할 애플리케이션 이름(모바일 웹의 로그인 화면을 사용할 때는 서버에 저장된 애플리케이션 이름이 표시됨)|
-|redirectUri|String|N|개발자센터에 등록한 앱 링크(https) 주소로 커스텀탭으로 로그인할 때만 사용됩니다. 생략하거나 형식이 맞지 않으면 커스텀 스킴으로 동작합니다. 자세한 내용은 [3.3. 앱 링크(App Link) 설정](#3-3--앱-링크app-link-설정)을 참고합니다.|
+|redirectUri|String|N|개발자센터에 등록한 앱 링크(https) 주소로 커스텀탭으로 로그인할 때만 사용됩니다. 생략하거나 형식이 맞지 않으면 앱 링크를 사용하지 않으며, 개발자센터에 등록하지 않은 주소를 전달하면 서버에서 오류가 발생합니다. 자세한 내용은 [3.3. 앱 링크(App Link) 설정](#3-3--앱-링크app-link-설정)을 참고합니다.|
 |callback|NidOAuthInitializingCallback|N|초기화 완료 및 실패에 대한 callback. NidOAuthInitializingCallback에 관한 자세한 내용은 [NidOAuthInitializingCallback](#4-6--nidoauthinitializingcallback)을 참고합니다.|
 
 **반환값** <br/>
@@ -1085,7 +1086,7 @@ NidOAuth.requestLogin(context, callback)
  **설명** <br/>
 인가 코드(authorization code) 요청 Intent를 반환합니다. 반환된 Intent를 `ActivityResultLauncher`로 실행하면 인가 코드를 받아오며, 결과는 `result.data.toAuthorizationCodeResult()`로 꺼냅니다.
 
-이 메서드를 사용하면 네아로SDK는 토큰을 발급하거나 저장하지 않습니다. 갱신 토큰(refresh token)이 필요하면 받은 인가 코드로 서버와 같은 안전한 환경에서 [접근 토큰 발급 요청](https://developers.naver.com/docs/login/devguide/devguide.md#3-5-6-%EC%A0%91%EA%B7%BC-%ED%86%A0%ED%81%B0-%EB%B0%9C%EA%B8%89-%EC%9A%94%EC%B2%AD)을 호출하는 것을 권장합니다.
+이 메서드를 사용하면 네아로SDK는 토큰을 발급하거나 저장하지 않습니다. 로그인 이후에도 접근 토큰이 계속 필요한 서비스에서 사용하며, 받은 인가 코드로 애플리케이션 서버에서 네아로 서버로 접근 토큰 발급을 요청합니다. 자세한 내용은 [2.2.4. requestAuthorizationCode() 메서드를 이용한 인가 코드 요청](#2-2-4--requestauthorizationcode-메서드를-이용한-인가-코드-요청)을 참고합니다.
 
 **구문**
 ```kt
@@ -1739,7 +1740,7 @@ fun onFailure(
 - `OK`: 접근 토큰이 있는 상태. 단, 사용자가 네이버의 내정보 > 보안설정 > 외부 사이트 연결 페이지에서 연동을 해제했다면 서버에서는 상태 값이 유효하지 않을 수 있습니다.
 
 > 참고<br/>
-> 네아로SDK v6.0.0부터 갱신 토큰(refresh token)을 발급하지 않으므로 `NEED_REFRESH_TOKEN` 상태가 제거되었습니다.
+> 네아로SDK는 v6.0.0부터 갱신 토큰(refresh token)을 사용하지 않으므로 `NEED_REFRESH_TOKEN` 상태가 제거되었습니다.
 
 #### 4.9. NidScope
 인가 요청에 사용할 scope를 나타내는 클래스로 종류는 다음과 같습니다.
@@ -1791,8 +1792,8 @@ OpenID Connect ID 토큰(JWT)을 담는 클래스로 프로퍼티는 다음과 �
 | 프로퍼티 | 타입 | 설명 |
 |:--:|:--:|:--|
 |authorizationCode|String|발급된 인가 코드. 토큰 발급 요청 시 `code`로 전송합니다.|
-|codeVerifier|String|인가 요청에 사용한 PKCE code_verifier. 토큰 발급 요청 시 함께 전송합니다.|
-|redirectUri|String|인가 요청에 사용한 redirect_uri. 토큰 발급 요청 시 같은 값을 전송합니다.|
+|codeVerifier|String|인가 요청에 사용한 PKCE code_verifier. 토큰 발급 요청 시 `code_verifier`로 전송합니다.|
+|redirectUri|String|인가 요청에 사용한 redirect_uri. 토큰 발급 요청 시 같은 값을 `redirect_uri`로 전송합니다.|
 |nonce|String?|scope에 `NidScope.OpenID`를 포함한 경우에만 값이 있습니다.|
 
 > 참고<br/>
