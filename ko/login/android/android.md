@@ -22,12 +22,15 @@
 
 | 구분 | API | 내용 |
 |:--|:--|:--|
+| 변경 | `NaverIdLoginSDK` · `NidOAuthLogin()` | `NidOAuth`로 대체 (deprecated) |
+| 변경 | `NidOAuthLoginButton` | `NidLoginButton`으로 대체 (deprecated) |
 | 변경 | `NidOAuth.initialize()` | `clientSecret` 제거, `redirectUri`(선택) 추가 — `initialize(context, clientId, clientName, redirectUri = null, callback = null)` |
 | 변경 | `NidOAuth.requestLogin()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
 | 변경 | `NidOAuth.repromptPermissions()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
 | 변경 | `NidLoginButton.setOAuthLogin()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
 | 변경 | `NidOAuth.getUserProfile()` · `getUserProfileMap()` | `accessToken` 파라미터 추가 |
 | 변경 | `NidOAuthLoginState` | 패키지 `com.navercorp.nid.oauth.domain.enum` → `com.navercorp.nid.oauth.domain.vo`, `NEED_REFRESH_TOKEN` 제거 |
+| 변경 | `NidOAuthBehavior` · `LoginBehavior` | 패키지 `com.navercorp.nid.oauth.domain.enum` → `com.navercorp.nid.oauth.domain.vo` |
 | 변경 | `NidOAuthErrorCode` | `CLIENT_ERROR_NO_CLIENTSECRET` 제거, `INVALID_STATE` · `INVALID_NONCE` · `INVALID_ID_TOKEN` 추가 |
 | 신규 | `NidOAuth.requestAuthorizationCode()` | 인가 코드만 요청하는 Intent 반환(네아로SDK는 토큰을 발급·저장하지 않음) |
 | 신규 | `NidLoginCallback` · `LoginResult` | 로그인 결과 콜백과 결과 객체(`accessToken`, `idToken`) |
