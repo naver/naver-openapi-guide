@@ -43,6 +43,10 @@
 - [3.1. 로그 설정](#3-1--로그-설정)
 - [3.2. 문구 변경](#3-2--문구-변경)
 - [3.3. 앱 링크(App Link) 설정](#3-3--앱-링크app-link-설정)
+  - [3.3.1. 개발자센터에 앱 링크 주소 등록](#3-3-1--개발자센터에-앱-링크-주소-등록)
+  - [3.3.2. 도메인에 assetlinks.json 파일 배치](#3-3-2--도메인에-assetlinks-json-파일-배치)
+  - [3.3.3. AndroidManifest.xml에 앱 링크 intent-filter 추가](#3-3-3--androidmanifest-xml에-앱-링크-intent-filter-추가)
+  - [3.3.4. NidOAuth.initialize()에 앱 링크 주소 전달](#3-3-4--nidoauth-initialize에-앱-링크-주소-전달)
 
 ### 4. 네아로SDK API 상세 설명
   - [4.1. NidOAuthErrorCode](#4-1--nidoautherrorcode)
@@ -704,7 +708,7 @@ NidOAuthErrorCode 속 Code는 크게 두 가지로 구분됩니다.
     
     - `NEED_APP_UPDATE`는 인증 과정에서 네이버앱 업데이트가 필요한 경우 발생합니다.
 
-    - `INVALID_STATE`는 인가 요청에 보낸 state와 응답으로 받은 state가 다른 경우 발생합니다.
+    - `INVALID_STATE`는 인가 요청에 보낸 state와 응답의 state가 다르거나 응답에 state가 없는 경우 발생합니다.
 
     - `INVALID_NONCE`는 인가 요청에 보낸 nonce와 ID 토큰의 nonce가 다른 경우 발생합니다.
 
