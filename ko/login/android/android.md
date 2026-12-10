@@ -68,8 +68,8 @@
   - [4.4. NidOAuthCallback](#4-4--nidoauthcallback)
   - [4.5. NidProfileCallback](#4-5--nidprofilecallback)
   - [4.6. NidOAuthIntializingCallback](#4-6--nidoauthinitializingcallback)
-  - [4.7 NidOAuthLoginState](#4-7--nidoauthloginstate)
-  - [4.8. NidLoginCallback](#4-8--nidlogincallback)
+  - [4.7. NidLoginCallback](#4-7--nidlogincallback)
+  - [4.8. NidOAuthLoginState](#4-8--nidoauthloginstate)
   - [4.9. NidScope](#4-9--nidscope)
   - [4.10. LoginResult](#4-10--loginresult)
   - [4.11. IdToken](#4-11--idtoken)
@@ -134,7 +134,7 @@ implementation 'com.airbnb.android:lottie:3.1.0'
 > **참고** <br/>
 > 네아로SDK v6.0.0부터 `NidOAuth.initialize()` 메서드에 클라이언트 시크릿을 전달하지 않습니다. <br/>
 > 이전 버전에서 로컬 저장소에 저장된 클라이언트 시크릿 및 갱신 토큰은 v6.0.0에서 처음 초기화할 때 삭제됩니다.
-> 
+
 ```kt
 // 사용 예시
 NidOAuth.initialize(context, {OAUTH_CLIENT_ID}, {OAUTH_CLIENT_NAME}, callback = callback)
@@ -156,10 +156,11 @@ NidOAuth.initialize(context, {OAUTH_CLIENT_ID}, {OAUTH_CLIENT_NAME}, {REDIRECT_U
 > 기존에 저장된 접근 토큰을 삭제하려면 `NidOAuth.logout()` 메서드나 `NidOAuth.disconnect()` 메서드를 호출해야 합니다.
 
 ### 2.2. 로그인
-로그인은 두 가지 방법으로 구현합니다.
+로그인은 세 가지 방법으로 구현합니다.
 
 1. `NidLoginButton` 네이버 로그인 버튼을 레이아웃에 추가하는 방법
 2. `NidOAuth.requestLogin()` 메서드를 직접 실행하는 방법
+3. `NidOAuth.requestAuthorizationCode()` 메서드로 인가 코드만 요청하고 토큰은 애플리케이션 서버에서 발급받는 방법
 
 <img src = "./images/img_naverid13.png" width = 300 />
 
@@ -226,7 +227,7 @@ binding.buttonOAuthLoginImg.setOAuthLogin(nidLoginCallback, setOf(NidScope.Profi
 private val launcher = registerForActivityResult<Intent, ActivityResult>(ActivityResultContracts.StartActivityForResult()) { result ->
         when (result.resultCode) {
             RESULT_OK -> {
-                // 네이버 로그인 인증이 성공할 떄 수행할 코드 추가
+                // 네이버 로그인 인증이 성공할 때 수행할 코드 추가
                 val loginResult = result.data.toLoginResult()
                 binding.tvAccessToken.text = loginResult?.accessToken
             }
@@ -309,13 +310,13 @@ ID 토큰에 담길 nonce를 직접 지정하려면 `nonce` 파라미터를 전�
 
 네아로SDK는 요청한 nonce와 ID 토큰의 nonce가 같은지 확인하며, 다르면 `INVALID_NONCE` 에러로 로그인이 실패합니다.
 
-> *주의: ID 토큰 서명 검증** <br/>
+> **주의: ID 토큰 서명 검증** <br/>
 > 네아로SDK는 ID 토큰의 payload만 읽고 **서명은 검증하지 않습니다.** <br/>
 > ID 토큰으로 사용자를 식별하는 경우에는 애플리케이션이나 애플리케이션 서버에서 ID 토큰의 서명을 반드시 검증해야 합니다.
 
 #### 2.2.4. requestAuthorizationCode() 메서드를 이용한 인가 코드 요청
 `NidOAuth.requestAuthorizationCode()` 메서드를 사용하면 네아로SDK는 인가 코드(authorization code) 발급까지만 진행합니다.
-갱신 토큰이 필요한 경우, 해당 메서드를 활용해 획득한 code로 [접근 토큰 발급 요청](https://developers.naver.com/docs/login/devguide/devguide.md#3-5-6-%EC%A0%91%EA%B7%BC-%ED%86%A0%ED%81%B0-%EB%B0%9C%EA%B8%89-%EC%9A%94%EC%B2%AD)을 직접 호출해주세요.
+갱신 토큰(refresh token)이 필요하면 받은 인가 코드로 서버와 같은 안전한 환경에서 [접근 토큰 발급 요청](https://developers.naver.com/docs/login/devguide/devguide.md#3-5-6-%EC%A0%91%EA%B7%BC-%ED%86%A0%ED%81%B0-%EB%B0%9C%EA%B8%89-%EC%9A%94%EC%B2%AD)을 호출하는 것을 권장합니다.
 
 네아로SDK는 토큰을 발급하거나 저장하지 않기 때문에 이 방법으로 로그인한 경우에는 `NidOAuth.getAccessToken()`이 null을 반환합니다.
 
@@ -395,7 +396,7 @@ val nidOAuthCallback = object : NidOAuthCallback {
     }
 }
 
-NidOAuth.logout(callback)
+NidOAuth.logout(nidOAuthCallback)
 ```
 
 `NidOAuth.logout(callback)` 메서드가 호출되면 클라이언트에 저장된 토큰이 삭제되고 `NidOAuth.getState()` 메서드가 NidOAuthLoginState.NEED_LOGIN 값을 반환합니다.
@@ -879,7 +880,7 @@ NidOAuthLoginState 타입의 종류
 - NidOAuthLoginState.NEED_LOGIN
 - NidOAuthLoginState.OK
 
-NidOAuthLoginState 클래스에 관한 자세한 내용은 [NidOAuthLoginState](#4-7--nidoauthloginstate)를 참고합니다.
+NidOAuthLoginState 클래스에 관한 자세한 내용은 [NidOAuthLoginState](#4-8--nidoauthloginstate)를 참고합니다.
 
 **코드 예**
 ```kt
@@ -1037,7 +1038,7 @@ fun requestLogin(
 | 파라미터 | 타입 | 필수 여부 | 설명 |
 |:--:|:--:|:--:|:--|
 |context|Context|Y|메서드를 호출한 Activity의 Context 객체|
-|callback|NidLoginCallback|Y|메서드가 끝나고 실행될 callback. NidLoginCallback에 관한 자세한 내용은 [NidLoginCallback](#4-8--nidlogincallback)을 참고합니다.|
+|callback|NidLoginCallback|Y|메서드가 끝나고 실행될 callback. NidLoginCallback에 관한 자세한 내용은 [NidLoginCallback](#4-7--nidlogincallback)을 참고합니다.|
 |scopes|Set&#60;NidScope&#62;|N|요청할 scope로 생략하면 `NidScope.Profile`로 동작합니다. NidScope에 관한 자세한 내용은 [NidScope](#4-9--nidscope)를 참고합니다.|
 |nonce|String|N|ID 토큰에 담을 nonce. 생략하면 네아로SDK가 생성하며, scopes에 `NidScope.OpenID`가 없으면 무시됩니다.|
 
@@ -1146,7 +1147,7 @@ fun repromptPermissions(
 | 파라미터 | 타입 | 필수 여부 | 설명 |
 |:--:|:--:|:--:|:--|
 |context|Context|Y|메서드를 호출한 Activity의 Context 객체|
-|callback|NidLoginCallback|Y|메서드가 끝나고 실행될 callback. NidLoginCallback에 관한 자세한 내용은 [NidLoginCallback](#4-8--nidlogincallback)을 참고합니다.|
+|callback|NidLoginCallback|Y|메서드가 끝나고 실행될 callback. NidLoginCallback에 관한 자세한 내용은 [NidLoginCallback](#4-7--nidlogincallback)을 참고합니다.|
 |scopes|Set&#60;NidScope&#62;|N|요청할 scope로 생략하면 `NidScope.Profile`로 동작합니다. NidScope에 관한 자세한 내용은 [NidScope](#4-9--nidscope)를 참고합니다.|
 |nonce|String|N|ID 토큰에 담을 nonce. 생략하면 네아로SDK가 생성하며, scopes에 `NidScope.OpenID`가 없으면 무시됩니다.|
 
@@ -1382,7 +1383,7 @@ fun setOAuthLogin(
 
 | 파라미터 | 타입 | 필수 여부 | 설명 |
 |:--:|:--:|:--:|:--|
-|oauthLoginCallback|NidLoginCallback|Y|버튼을 눌러서 로그인 요청이 완료되면 수행할 Callback. NidLoginCallback 관한 자세한 내용은 [NidLoginCallback](#4-8--nidlogincallback)를 참고합니다.|
+|oauthLoginCallback|NidLoginCallback|Y|버튼을 눌러서 로그인 요청이 완료되면 수행할 Callback. NidLoginCallback 관한 자세한 내용은 [NidLoginCallback](#4-7--nidlogincallback)를 참고합니다.|
 |scopes|Set&#60;NidScope&#62;|N|요청할 scope로 생략하면 `NidScope.Profile`로 동작합니다. NidScope에 관한 자세한 내용은 [NidScope](#4-9--nidscope)를 참고합니다.|
 |nonce|String|N|ID 토큰에 담을 nonce. 생략하면 네아로SDK가 생성하며, scopes에 `NidScope.OpenID`가 없으면 무시됩니다.|
 
@@ -1419,7 +1420,7 @@ binding.buttonOAuthLoginImg.setOAuthLogin(nidLoginCallback)
 - onFailure(errorCode, errorDesc)
 
 > 참고<br/>
-> 네아로SDK v6.0.0부터 로그인과 재동의 요청(`requestLogin()`, `repromptPermissions()`, `NidLoginButton.setOAuthLogin()`)에는 `NidOAuthCallback` 대신 [NidLoginCallback](#4-8--nidlogincallback)을 사용합니다.
+> 네아로SDK v6.0.0부터 로그인과 재동의 요청(`requestLogin()`, `repromptPermissions()`, `NidLoginButton.setOAuthLogin()`)에는 `NidOAuthCallback` 대신 [NidLoginCallback](#4-7--nidlogincallback)을 사용합니다.
 
 ##### 4.4.1. onSuccess()
 
