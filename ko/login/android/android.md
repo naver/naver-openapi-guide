@@ -71,7 +71,7 @@
   - [4.3. NidLoginButton](#4-3--nidloginbutton)
   - [4.4. NidOAuthCallback](#4-4--nidoauthcallback)
   - [4.5. NidProfileCallback](#4-5--nidprofilecallback)
-  - [4.6. NidOAuthIntializingCallback](#4-6--nidoauthinitializingcallback)
+  - [4.6. NidOAuthInitializingCallback](#4-6--nidoauthinitializingcallback)
   - [4.7. NidLoginCallback](#4-7--nidlogincallback)
   - [4.8. NidOAuthLoginState](#4-8--nidoauthloginstate)
   - [4.9. NidScope](#4-9--nidscope)
@@ -99,12 +99,12 @@ gradle 스크립트에 아래와 같이 추가하시면 사용할 수 있습니�
 
 ```groovy
 # groovy
-implementation 'com.navercorp.nid:oauth:6.0.0' // jdk 11
+implementation 'com.navercorp.nid:oauth:6.0.0'
 ```
 
 ```kts
 # kts
-implementation("com.navercorp.nid:oauth:6.0.0") // jdk 11
+implementation("com.navercorp.nid:oauth:6.0.0")
 ```
 
 네아로SDK에서 사용하는 라이브러리는 다음과 같습니다. 필요에 따라 exclude 하여 사용하시면 됩니다.
@@ -714,7 +714,7 @@ NidOAuthErrorCode 속 Code는 크게 두 가지로 구분됩니다.
 
     - `INVALID_ID_TOKEN`은 scope에 `NidScope.OpenID`를 포함해 로그인했지만 ID 토큰을 읽을 수 없는 경우 발생합니다.
 
-    - `SDK_EXECUTION_ERROR / ERROR_NO_CATEGORIZED`는 SDK 동작 과정에서 알 수 없는 오류가 발생한 경우에 대한 에러 코드입니다.
+    - `SDK_EXECUTION_ERROR / ERROR_NO_CATAGORIZED`는 SDK 동작 과정에서 알 수 없는 오류가 발생한 경우에 대한 에러 코드입니다.
 
 상세 에러 코드의 종류는 아래를 참고해주세요.
 
@@ -1504,8 +1504,8 @@ Profile 요청이 종료됐음을 알려 주는 콜백 인터페이스로 NidPro
 **설명** <br/>
 `NidProfileCallback` 인터페이스를 상속하는 익명클래스를 만들어 `onSuccess()` 메서드를 구현한 뒤 생성된 인스턴스를 다음 메서드의 파라미터로 전달하면 인스턴스의 `onSuccess()` 메서드로 요청이 성공했음을 확인할 수 있습니다.
 
-- `NidOAuth.getUserProfile(callback)`: result 타입은 `NidProfile`가 됨
-- `NidOAuth.getUserProfileMap(callback)`: result 타입은 `NidProfileMap`가 됨
+- `NidOAuth.getUserProfile(accessToken, callback)`: result 타입은 `NidProfile`가 됨
+- `NidOAuth.getUserProfileMap(accessToken, callback)`: result 타입은 `NidProfileMap`가 됨
 
 **구문**
 ```kt
@@ -1546,7 +1546,7 @@ val nidProfileCallback = object : NidProfileCallback<NidProfileMap> {
     }
 }
 
-NidOAuth.getUserProfileMap(nidProfileCallback)
+NidOAuth.getUserProfileMap(accessToken, nidProfileCallback)
 ```
 
 ##### 4.5.2. onFailure()
@@ -1554,8 +1554,8 @@ NidOAuth.getUserProfileMap(nidProfileCallback)
 **설명** <br/>
 `NidProfileCallback` 인터페이스를 상속하는 익명클래스를 만들어 `onFailure()` 메서드를 구현한 뒤 생성된 인스턴스를 다음 메서드의 파라미터로 전달하면 인스턴스의 `onFailure()` 메서드로 요청이 실패했음을 확인할 수 있습니다.
 
-- `NidOAuth.getUserProfile(callback)`
-- `NidOAuth.getUserProfileMap(callback)`
+- `NidOAuth.getUserProfile(accessToken, callback)`
+- `NidOAuth.getUserProfileMap(accessToken, callback)`
 
 **구문**
 ```kt
