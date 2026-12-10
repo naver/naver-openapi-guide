@@ -18,7 +18,27 @@
 
 > **v6.0.0 변경 사항** <br/>
 > 네아로SDK v6.0.0부터 PKCE(Proof Key for Code Exchange)와 OpenID Connect를 지원하며, 클라이언트 시크릿(client secret)과 갱신 토큰(refresh token)을 사용하지 않습니다. <br/>
-> 이전 버전에서 업데이트하는 경우 [2.1. SDK 초기화](#2-1--sdk-초기화), [2.2. 로그인](#2-2--로그인), [2.6. 프로필 API 호출](#2-6--프로필-api-호출)의 변경된 사용 방법을 확인해주세요.
+> v6.0.0에서 변경된 API는 다음과 같습니다.
+
+| 구분 | API | 내용 |
+|:--|:--|:--|
+| 변경 | `NidOAuth.initialize()` | `clientSecret` 제거, `redirectUri`(선택) 추가 — `initialize(context, clientId, clientName, redirectUri = null, callback = null)` |
+| 변경 | `NidOAuth.requestLogin()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
+| 변경 | `NidOAuth.repromptPermissions()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
+| 변경 | `NidLoginButton.setOAuthLogin()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
+| 변경 | `NidOAuth.getUserProfile()` · `getUserProfileMap()` | `accessToken` 파라미터 추가 |
+| 변경 | `NidOAuthLoginState` | 패키지 `com.navercorp.nid.oauth.domain.enum` → `com.navercorp.nid.oauth.domain.vo`, `NEED_REFRESH_TOKEN` 제거 |
+| 변경 | `NidOAuthErrorCode` | `CLIENT_ERROR_NO_CLIENTSECRET` 제거, `INVALID_STATE` · `INVALID_NONCE` · `INVALID_ID_TOKEN` 추가 |
+| 신규 | `NidOAuth.requestAuthorizationCode()` | 인가 코드만 요청하는 Intent 반환(네아로SDK는 토큰을 발급·저장하지 않음) |
+| 신규 | `NidLoginCallback` · `LoginResult` | 로그인 결과 콜백과 결과 객체(`accessToken`, `idToken`) |
+| 신규 | `NidScope` | `Profile` · `OpenID` · `Custom(value)` |
+| 신규 | `IdToken` | ID 토큰(`rawValue`, `claims`, `nonce`, `expiresAt`, `isExpired`). 서명은 검증하지 않음 |
+| 신규 | `AuthorizationCodeResult` | `authorizationCode`, `codeVerifier`, `redirectUri`, `nonce` |
+| 신규 | `Intent.toLoginResult()` · `Intent.toAuthorizationCodeResult()` | `ActivityResultLauncher` 결과에서 로그인 결과 · 인가 코드 결과를 꺼내는 확장 함수 |
+| 제거 | `NidOAuth.getRefreshToken()` | — |
+| 제거 | `NidOAuthLogin().callRefreshAccessTokenApi()` | 접근 토큰이 만료되면 다시 로그인 |
+
+이전에 사용하는 SDK 버전에 따라 수정 범위가 변경될 수 있습니다. 아래 상세 가이드 참고 부탁드립니다.
 
 ## 목차
 
@@ -548,12 +568,10 @@ NidOAuth.setLogEnabled(true)
 | naveroauthlogin_string_getting_token | 네이버 아이디로 로그인 중입니다. |
 
 #### 3.3. 앱 링크(App Link) 설정
-네아로SDK 커스텀탭 경로는 기본적으로 커스텀 스킴으로 로그인 결과를 받습니다. 커스텀 스킴은 네아로SDK의 AndroidManifest.xml에 포함되어 있어 별도로 설정하지 않아도 됩니다.
-
 커스텀탭으로 로그인할 때 다음과 같이 설정할 경우, 앱 링크(App Link)로 로그인 결과를 받을 수 있습니다.
 
 > **참고** <br/>
-> 앱 링크는 커스텀탭으로 로그인하는 경우에만 사용됩니다. 네이버앱으로 로그인하는 경우에는 앱 링크를 설정해도 커스텀 스킴으로 로그인 결과를 받습니다.
+> 앱 링크는 커스텀탭으로 로그인하는 경우에만 사용됩니다.
 
 앱 링크를 사용하려면 다음 네 가지를 설정합니다.
 
