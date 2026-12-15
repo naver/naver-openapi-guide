@@ -40,7 +40,7 @@ description: 네이버 로그인 개발가이드
 네이버의 4,200만 사용자가 여러분과 함께 할 고객입니다.<br/>
 쉽고 간편한 로그인을 제공하여 사용자에게 편리함을 선물하세요.
 
-![social_login.png](./images/social_login.png)
+![img_naverid_19](./images/img_naverid_19.png)
 
 
 ### 2.2.2 로그인 연동 회원 프로필 조회
@@ -63,13 +63,13 @@ description: 네이버 로그인 개발가이드
 
 네이버 로그인을 적용할 경우 별도의 통계정보를 구축하지 않더라도 개발자센터의 로그인 통계 메뉴를 통해서 간편하게 서비스 이용 통계를 확인할 수 있습니다.
 
-![statistics.png](./images/statistics.png)
+![img_naverid_20](./images/img_naverid_20.png)
 
 ### 2.2.5 네이버 로그인 뱃지
 
 애플리케이션 등록 시 서비스 URL과 네이버 검색에 노출되는 사이트 URL이 동일하면 아래 그림과 같이 네이버 검색결과에서 네이버 로그인 뱃지가 노출됩니다.
 
-![badge.png](./images/badge.png)
+![img_naverid_21](./images/img_naverid_21.png)
 
 네이버 로그인 뱃지 적용을 통해 사용자로 하여금 안심하여 이용 가능한 서비스임을 알리고 또한 네이버 검색을 통한 사용자 유입의 증대를 기대할 수 있습니다.
 
@@ -117,10 +117,6 @@ oAuth2.0 오픈소스 라이브러리를 이용하여 다양한 개발 환경에
 
 * 지원 iOS 버전
   * iOS 7 버전 이상
-
-***개발 환경에 따라서 다양한 3rdParty opensource library가 제공되고 있습니다.***
-
-[3rdParty opensource library 바로가기 >](/sdks_external/sdks_external.md)
 
 # 3. 네이버 로그인 적용
 
@@ -182,7 +178,7 @@ oAuth2.0 오픈소스 라이브러리를 이용하여 다양한 개발 환경에
 
 ### 3.2.1  네이버 로그인 적용 사이트 A,B 왜 이렇게 다를까요?
 
-![img_intro_naveridlogin01.png](./images/img_intro_naveridlogin01.png)
+![img_naverid_22](./images/img_naverid_22.png)
 
 두 업체 모두 네이버 로그인을 적용했지만 적용 효과는 확연히 차이가 납니다.</br>
 업체 B는 사용자가 소셜로그인에 기대하는 핵심 가치를 제대로 구현하지 않았기 때문입니다.</br>
@@ -194,23 +190,23 @@ oAuth2.0 오픈소스 라이브러리를 이용하여 다양한 개발 환경에
 사용자는 로그인 창에서 아이디와 비밀번호를 입력하는 데 집중하기 때문에 주변의 요소는 잘 인지하지 못합니다.<br/>
 네이버 로그인 버튼이 로그인 페이지에서 눈에 띄게 드러나지 않는다면 사용자는 네이버 아이디로 간편하게 로그인할 수 있다는 것을 알지 못하기 때문에, 적용할 때 기대했던 서비스 활성화 효과를 얻지 못하게 됩니다. 
 
-![img_intro_naveridlogin02.png](./images/img_intro_naveridlogin02.png)
+![img_naverid_23](./images/img_naverid_23.png)
 
 **그럼 로그인 페이지를 어떻게 디자인 해야 하나요?**
 
 ***독립적인 로그인 화면으로 공간이 넉넉한 경우***
  
-![img_intro_naveridlogin03.png](./images/img_intro_naveridlogin03.png)
+![img_naverid_24](./images/img_naverid_24.png)
 
 
 ***공간에 제약이 있는 경우***
 
-![img_intro_naveridlogin04.png](./images/img_intro_naveridlogin04.png)
+![img_naverid_25](./images/img_naverid_25.png)
 
 
 ***PC와 모바일 환경 모두에 네이버 로그인 버튼을 사용합니다.***  
 
-![img_intro_naveridlogin05.png](./images/img_intro_naveridlogin05.png)
+![img_naverid_26](./images/img_naverid_26.png)
 
 
 ### 3.2.3 가입 과정에서 정보는 최소한으로 수집하세요
@@ -222,7 +218,7 @@ oAuth2.0 오픈소스 라이브러리를 이용하여 다양한 개발 환경에
 또한 이미 네이버 아이디와 패스워드를 입력해 로그인 했는데 별도의 아이디와 패스워드를 한번 더 만들도록 요구한다면 사용자를 매우 불편하게 만드는 절차입니다.  다른 정보에 비해 아이디와 패스워드는 입력 조건이 까다로워 사용자는 더 번거롭게 느낄 수 있습니다.<br/>
 ‘네이버 로그인’ 연결에 대한 동의 절차에 바로 이어지는 회원 가입 페이지에서 별도의 비밀번호를 입력 받지 않도록 하세요. 이는 매우 중요한 부분이며 미준수시 이용이 제한될 수 있습니다.
 
-![img_intro_naveridlogin07.png](./images/img_intro_naveridlogin07.png)
+![img_naverid_27](./images/img_naverid_27.png)
 
 ### 3.2.4 네이버 로그인을 가입과 로그인에 모두 적용하세요 
 
@@ -230,7 +226,7 @@ oAuth2.0 오픈소스 라이브러리를 이용하여 다양한 개발 환경에
 
 사이트에 처음 방문한 사용자는 일반적으로 ‘가입하기’를 클릭하기 때문에, 로그인 화면에만 네이버 로그인을 적용한다면 네이버 로그인의 효과는 떨어질 수 밖에 없습니다. 가입 화면과 로그인 화면에 모두 네이버 로그인을 적용해 어디로 접근하든 네이버 로그인을 이용할 수 있게 하세요. 
 
-![img_intro_naveridlogin10.png](./images/img_intro_naveridlogin10.png)
+![img_naverid_28](./images/img_naverid_28.png)
 
 
 ### 3.2.5 네이버 로그인 SDK를 이용해 개발하세요
@@ -338,19 +334,15 @@ iOS SDK 또는 Android SDK를 이용하여 네이버 로그인을 적용한 경�
 
 ### 3.3.4 사용자 프로필 항목 선택적 제공에 대하여 
 
-네이버 로그인을 이용하여 로그인 연동을 수행한 사용자가 최초 연동 시점에서 특정 프로필 항목에 대하여 ***제공하지않음***으로 선택할 수 있습니다. 
+네이버 로그인을 이용하여 로그인 연동을 수행한 사용자가 최초 연동 시점에 프로필 항목에 대한 제공 여부를 선택할 수 있습니다.네이버에서 제공받을 항목은 애플리케이션 API 설정 메뉴에서 선택할 수 있습니다.
 
-![naveridlogin_user_profile_2018.png](./images/naveridlogin_user_profile_2018.png)
+필수 제공 항목은 사용자가 내 서비스를 사용함에 있어 반드시 제공 받아야 하는 정보로만 설정해야 하며, 추가 제공 항목은 사용자에게 추가적으로 제공 받기를 원하는 정보로 설정할 수 있습니다.
 
-네이버에서 기본으로 제공하는 프로필 항목은 ***이용자 식별자***이며 기본 제공항목을 제외한 프로필 항목은 모두 사용자 선택에 따라 프로필 정보 조회 API응답으로 전달될지 결정이 됩니다. 
+다만, 추가 제공 항목은 사용자가 제공 여부를 선택할 수 있으며, 사용자의 선택에 따라 프로필 정보 조회 API응답으로 전달될지 결정이 됩니다.
 
-애플리케이션에서도 제공받을 프로필 항목을 "내 애플리케이션" 메뉴를 통해서 선택이 가능합니다. 해당 메뉴를 통해 제공을 원치 않는 프로필 항목에 대해서 ***제공받지않음***으로 선택할 수 있습니다.
+![img_naverid_29](./images/img_naverid_29.png)
 
-각 프로필 항목별로 ***필수 제공 항목***과 ***추가 제공 항목*** 중에 선택할 수 있는데요. ***필수 제공 항목***은 사용자가 내 서비스를 사용함에 있어 반드시 제공 받아야 하는 정보입니다.
-네이버 로그인에서는 ***이용자 식별자***을 제외한 모든 프로필 항목을 사용자가 선택적으로 제공하도록 되어 있는데요. 적어도 필수적으로 받아야 하는 항목을 사용자에게 노출시킴으로서 제공이 거부되지 않도록 하고 있습니다. 
-다만 이 때에도 사용자는 각 항목에 대해 제공 여부를 선택할 수 있으며, 기본적으로 각 항목이 ***체크(제공)*** 상태로 노출됩니다. ***추가 제공 항목***은 사용자에게 추가적으로 제공 받기를 원하는 정보이며, 기본적으로 각 항목이 ***체크 해제(제공하지않음)*** 상태로 노출됩니다.
-
-![naveridlogin_user_profile_setting_2018.png](./images/naveridlogin_user_profile_setting_2018.png)
+![img_naverid_30](./images/img_naverid_30.png)
 
 
 ### 3.3.5 사용자가 거부한 프로필 권한에 대한 처리
@@ -394,7 +386,7 @@ Client Secret의 유출이 의심되면 재발급을 통해 도용을 방지할 
 API 권한 설정을 하지 않았거나 네이버 로그인 시 사용자가 권한동의를 하지 않을 경우 API호출이 실패할 수 있습니다.<br/>
 이에따라 원활한 API이용을 위해서는 권한 설정을 반드시 체크하여야 합니다.
 
-![naveridlogin_user_profile_setting_2018.png](./images/naveridlogin_user_profile_setting_2018.png)
+![img_naverid_31](./images/img_naverid_31.png)
 
 **등록정보가 올바르지 않을 경우**
 
@@ -402,7 +394,7 @@ API 권한 설정을 하지 않았거나 네이버 로그인 시 사용자가 �
 등록정보와 일치하지 않는 환경에서 네이버 로그인을 시도하는 경우 다음과 같이 로그인 과정에서 오류가 발생할 수 있습니다.<br/>
 따라서 서비스 적용 전 반드시 등록정보가 올바르게 적용이 되어있는지 테스트를 수행하여야 합니다.
 
-![invalid_login](./images/invalid_login.png)
+![img_naverid_32](./images/img_naverid_32.png)
 
 
 ### 3.4.2 네이버 로그인 연동 URL 생성하기
@@ -468,14 +460,12 @@ Callback으로 전달받은 'code' 값을 이용하여 '접근토큰발급API'�
 
 |요청 변수명 |타입 |필수 여부 |기본값 |설명|
 |:--:|:-:|:-:|:-:|-----|
-|grant_type |string |Y |- |인증 과정에 대한 구분값<br>1) 발급:'authorization_code'<br>2) 갱신:'refresh_token'<br>3) 삭제: 'delete'|
+|grant_type |string |Y |- |인증 과정에 대한 구분값<br>1) 발급:'authorization_code'<br>2) 갱신:'refresh_token'|
 |client_id |string |Y |- |애플리케이션 등록 시 발급받은 Client ID 값|
 |client_secret |string |Y |- |애플리케이션 등록 시 발급받은 Client secret 값|
 |code |string |발급 때 필수 |- |로그인 인증 요청 API 호출에 성공하고 리턴받은 인증코드값 (authorization code)|
 |state |string |발급 때 필수 |- |사이트 간 요청 위조(cross-site request forgery) 공격을 방지하기 위해 애플리케이션에서 생성한 상태 토큰값으로 URL 인코딩을 적용한 값을 사용|
 |refresh_token |string |갱신 때 필수 |- |네이버 사용자 인증에 성공하고 발급받은 갱신 토큰(refresh token)|
-|access_token |string |삭제 때 필수 |- |기 발급받은 접근 토큰으로 URL 인코딩을 적용한 값을 사용|
-|service_provider |string |삭제 때 필수 |'NAVER' |인증 제공자 이름으로 'NAVER'로 세팅해 전송|
 
 ***요청문 샘플***
 
@@ -581,11 +571,227 @@ curl  -XGET "https://openapi.naver.com/v1/nid/me" \
 |response/expire_date |String |Y |접근토큰만료시각|
 |response/allowed_profile |String |Y |허용 프로필 항목(쉼표로 구분)|
 
+## 3.5 Open ID Connect로 네이버 로그인 연동하기
 
-## 3.5 네이버의 로그인오픈 API의 이용
+### 3.5.1 개발하기에 앞서
+
+기존에 제공하고 있는 OAuth2.0 API와 별도로 분리하여 기능을 제공하고 있는 형태입니다.
+다음 설명에서 기존 API와 유사하지만 다른 path로 제공하고 있는 점과 요청 파라메터와 응답값이 유사하지만 일부 다른 형태를 띄고있음을 유의하시기 바랍니다.
+
+Open ID Connect(ODIC)를 사용하여 id_token 발급을 추가로 받는 경우 기존과 다른 API 사용이 필요합니다.
+본문에서 앞으로 Open ID Connect는 OIDC로 표기합니다.
+
+### 3.5.2 OIDC configuration 정보 조회
+
+OIDC에서 제공하고 있는 API와 메타 정보 조회를 위한 API입니다.
+OIDC를 구현한 client side framework를 사용하는 경우 해당 URL을 설정하여 손쉽게 OIDC를 적용할 수 있습니다. 
+
+***요청 URL 정보***
+
+| 메서드 | 요청 URL | 출력 포맷 | 설명 | 
+|:--:| ---- |:--:|:--:|
+| GET |https://nid.naver.com/.well-known/openid-configuration |  JSON   | OIDC 메타 정보 |
+
+***요청문 샘플***
+
+```text
+https://nid.naver.com/.well-known/openid-configuration
+```
+
+### 3.5.3 jwk key 발급
+
+id_token 생성과 시그니처 검증에 사용될 key를 발급 하는 API.
+초기화 과정에서 OIDC용 jwk key가 존재 하지 않는다면 요청하여 key를 설정합니다. 
+
+***요청 URL 정보***
+
+| 메서드 | 요청 URL | 출력 포맷 | 설명 | 
+|:--:| ---- |:--:|:--:|
+| GET |https://nid.naver.com/oauth2/jwks |  JSON   | id_token 발급, 검증시에 사용할 키 정보 |
+
+***요청문 샘플***
+
+```text
+https://nid.naver.com/oauth2/jwks
+```
+
+### 3.5.4 네이버 로그인 연동 URL 생성하기
+
+3.4.2 내용과 동일
+
+***요청 URL 정보***
+
+| 메서드 | 요청 URL | 출력 포맷 | 설명 | 
+|:--:| ---- |:--:|:--:|
+| GET / POST   |https://nid.naver.com/oauth2/authorize |  URL 리다이렉트   | 네이버 로그인 인증 요청|
+
+***요청 변수 정보***
+
+| 요청 변수명 |타입 |필수 여부 |기본값 |설명 |
+|:--:|:-:|:-:|:-:|-----|
+| response_type |string |Y |code |인증 과정에 대한 내부 구분값으로 'code'로 전송해야 함 |
+| client_id |string |Y |- |애플리케이션 등록 시 발급받은 Client ID 값 |
+| redirect_uri |string |Y |- |애플리케이션을 등록 시 입력한 Callback URL 값으로 URL 인코딩을 적용한 값 |
+| state |string |N |- |사이트 간 요청 위조(cross-site request forgery) 공격을 방지하기 위해 애플리케이션에서 생성한 상태 토큰값으로 URL 인코딩을 적용한 값을 사용 |
+| scope |string |Y |- | 'openid' scope 필수|
+|code_challenge|string|N|-|해시처리된 PKCE value, 생성 방법은 3.5.8 참고<br>네이버 로그인 SDK 6.0 이상으로 연동하는 경우 필수|
+|code_challenge_method|string|N|-|PKCE 알고리즘으로 'S256'만 지원, code_challenge 전달 시 필수<br>네이버 로그인 SDK 6.0 이상으로 연동하는 경우 필수|
+|nonce|string|N|-|재전송 공격(replay attack)을 방지하기 위해 애플리케이션에서 생성한 임의의 문자열로, 전달한 값이 ID 토큰의 nonce 클레임에 그대로 담기므로 애플리케이션은 ID 토큰 검증 시 이 값을 비교하여 사용|
+
+***요청문 샘플***
+
+```text
+https://nid.naver.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&state=STATE_STRING&redirect_uri=CALLBACK_URL&scope=openid&code_challenge=CODE_CHALLENGE&code_challenge_method=S256&nonce=NONCE_STRING
+```
+
+### 3.5.5 네이버 로그인 연동 결과 Callback 정보
+
+네이버 로그인 인증 요청 API를 호출했을 때 사용자가 네이버로 로그인하지 않은 상태이면 네이버 로그인 화면으로 이동하고, 사용자가 네이버에 로그인한 상태이면 기본 정보 제공 동의 확인 화면으로 이동합니다.<br/>
+네이버 로그인과 정보 제공 동의 과정이 완료되면 콜백 URL에 code값과 state 값이 URL 문자열로 전송됩니다. code 값은 접근 토큰 발급 요청에 사용합니다.<br/>
+API 요청 실패시에는 에러 코드와 에러 메시지가 전송됩니다.
+
+***Callback 응답 정보***
+
+* API 요청 성공시 : http://콜백URL/redirect?code={code값}&state={state값}
+* API 요청 실패시 : http://콜백URL/redirect?state={state값}&error={에러코드값}&error_description={에러메시지}
+
+|필드|타입|설명|
+|:--:|:-:|-------|
+|code|string|네이버 로그인 인증에 성공하면 반환받는 인증 코드, 접근 토큰(access token) 발급에 사용|
+|state|string|사이트 간 요청 위조 공격을 방지하기 위해 애플리케이션에서 생성한 상태 토큰으로 URL 인코딩을 적용한 값|
+|error|string|네이버 로그인 인증에 실패하면 반환받는 에러 코드|
+|error_description|string|네이버 로그인 인증에 실패하면 반환받는 에러 메시지|
+
+### 3.5.6 접근 토큰 발급 요청
+
+Callback으로 전달받은 정보를 이용하여 접근 토큰을 발급받을 수 있습니다. 접근 토큰은 사용자가 인증을 완료했다는 것을 보장할 수 있는 인증 정보입니다.<br/>
+이 접근 토큰을 이용하여 프로필 API를 호출하거나 오픈API를 호출하는것이 가능합니다.
+
+Callback으로 전달받은 'code' 값을 이용하여 '접근토큰발급API'를 호출하게 되면 API 응답으로 접근토큰에 대한 정보를 받을 수 있습니다.<br/>
+'code' 값을 이용한 API호출은 최초 1번만 수행할 수 있으며 접근 토큰 발급이 완료되면 사용된 'code'는 더 이상 재사용할수 없습니다.
+
+***요청 URL 정보***
+
+| 메서드 | 요청 URL | 출력 포맷 | 설명 | 
+|:--:|-----|:-:| --- |
+| POST   |https://nid.naver.com/oauth2/token |  json    | 접근토큰 발급 요청|
+
+***요청 변수 정보***
+
+|요청 변수명 |타입 |필수 여부 |기본값 |설명|
+|:--:|:-:|:-:|:-:|-----|
+|grant_type |string |Y |- |인증 과정에 대한 구분값<br>1) 발급:'authorization_code'<br>2) 갱신:'refresh_token'|
+|client_id |string |Y |- |애플리케이션 등록 시 발급받은 Client ID 값|
+|client_secret |string |N |- |애플리케이션 등록 시 발급받은 Client secret 값|
+|code |string |발급 때 필수 |- |로그인 인증 요청 API 호출에 성공하고 리턴받은 인증코드값 (authorization code)|
+|redirect_uri |string |발급 때 필수 |- |로그인 인증 요청 시 전달한 redirect_uri와 동일한 값으로 URL 인코딩을 적용한 값|
+|refresh_token |string |갱신 때 필수 |- |네이버 사용자 인증에 성공하고 발급받은 갱신 토큰(refresh token)|
+|code_verifier |string |N |- |PKCE로 동작하는 경우 추가|
+
+***요청문 샘플***
+
+```text
+https://nid.naver.com/oauth2/token?grant_type=authorization_code&client_id=CLIENT_ID&client_secret=CLIENT_SECRET&code=EIc5bFrl4RibFls1&redirect_uri=CALLBACK_URL&code_verifier=CODE_VERIFIER  
+```
+
+***응답 정보***
+
+|필드 |타입 |설명|
+|:--:|:--:|-----|
+|access_token |string |접근 토큰, 발급 후 expires_in 파라미터에 설정된 시간(초)이 지나면 만료됨|
+|refresh_token |string |갱신 토큰, 접근 토큰이 만료될 경우 접근 토큰을 다시 발급받을 때 사용|
+|token_type |string |접근 토큰의 타입으로 Bearer와 MAC의 두 가지를 지원|
+|expires_in |integer |접근 토큰의 유효 기간(초 단위)|
+|id_token |string |id token, 사용자 인증시 사용|
+|error |string |에러 코드|
+|error_description |string |에러 메시지|
+
+### 3.5.7 ID 토큰 클레임 정보
+
+접근 토큰 발급 응답의 id_token은 RS256으로 서명된 JWT입니다. 서명은 3.5.3에서 조회한 jwk key 중 id_token 헤더의 `kid` 값과 일치하는 key로 검증합니다.<br/>
+id_token에 담기는 클레임 목록은 OIDC configuration 정보(3.5.2)의 `claims_supported` 항목으로도 확인할 수 있습니다.
+
+***ID 토큰 클레임***
+
+|클레임 |타입 |설명|
+|:--:|:--:|-----|
+|iss |string |토큰 발급자, `https://nid.naver.com` 값|
+|sub |string |동일인 식별 정보, 애플리케이션마다 다르게 발급되는 사용자 식별 값|
+|aud |string |토큰을 발급받은 애플리케이션의 Client ID|
+|exp |integer |토큰 만료 시각(Unix time, 초 단위)|
+|iat |integer |토큰 발급 시각(Unix time, 초 단위)|
+|jti |string |토큰 고유 식별자|
+|azp |string |토큰을 발급받은 애플리케이션의 Client ID|
+|nonce |string |인증 요청 시 전달한 nonce 값, 인증 요청에 nonce를 전달한 경우에만 포함|
+
+***ID 토큰 payload 샘플***
+
+```json
+{
+  "iss": "https://nid.naver.com",
+  "sub": "12345678",
+  "aud": "CLIENT_ID",
+  "azp": "CLIENT_ID",
+  "exp": 1792477612,
+  "iat": 1792475812,
+  "jti": "JTI_STRING",
+  "nonce": "NONCE_STRING"
+}
+```
+
+이름, 이메일 같은 회원 프로필 정보는 id_token에 담기지 않습니다. 프로필 정보가 필요하면 접근 토큰으로 프로필 API(3.4.5)를 호출합니다.
+
+***ID 토큰 검증***
+
+애플리케이션은 id_token을 받으면 다음 항목을 확인한 뒤 사용해야 합니다.
+
+* jwk key로 서명이 유효한지 확인합니다.
+* iss 값이 `https://nid.naver.com` 인지 확인합니다.
+* aud 값이 애플리케이션의 Client ID와 같은지 확인합니다.
+* exp 값으로 토큰이 만료되지 않았는지 확인합니다.
+* 인증 요청에 nonce를 전달했다면 nonce 값이 전달한 값과 같은지 확인합니다.
+
+### 3.5.8 코드 연동 가이드
+
+#### (1) code_verifier, code_challenge 생성 예시
+
+***PKCE 적용 가이드***
+
+PKCE(Proof Key for Code Exchange, RFC 7636)는 인증 코드(code)가 탈취되더라도 인증을 요청한 애플리케이션만 접근 토큰을 발급받을 수 있도록 보호하는 방식입니다.<br/>
+Client secret을 안전하게 보관하기 어려운 모바일 앱이나 브라우저에서 동작하는 애플리케이션은 PKCE를 적용하는 것을 권장합니다.
+
+PKCE는 다음 순서로 적용합니다.
+
+1. 로그인 인증 요청마다 애플리케이션에서 임의의 문자열인 code_verifier를 새로 생성합니다. code_verifier는 영문 대소문자, 숫자, 특수문자 `-`, `.`, `_`, `~`로 구성한 43자 이상 128자 이하의 문자열이며, 암호학적으로 안전한 난수로 생성해야 합니다.
+2. code_verifier를 SHA-256으로 해시한 뒤, 패딩(`=`)이 없는 Base64 URL 인코딩을 적용하여 code_challenge를 생성합니다.
+3. 로그인 인증 요청에 code_challenge와 code_challenge_method를 함께 전달합니다. code_challenge_method는 'S256'만 지원하며, code_challenge를 전달할 때에는 code_challenge_method도 반드시 함께 전달해야 합니다.
+4. code_verifier는 접근 토큰 발급 요청까지 애플리케이션 내부에 보관합니다. code_verifier를 로그인 인증 요청이나 Callback URL에 노출해서는 안 됩니다.
+5. 접근 토큰 발급 요청(3.5.6)에 보관해 둔 code_verifier를 전달합니다. 로그인 인증 요청에 code_challenge를 전달했다면 code_verifier는 필수이며, 값이 없거나 code_challenge와 일치하지 않으면 접근 토큰이 발급되지 않습니다.
+
+***code_challenge 생성 샘플***
+
+```java
+SecureRandom secureRandom = new SecureRandom();
+byte[] randomBytes = new byte[32];
+secureRandom.nextBytes(randomBytes);
+String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
+
+MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
+byte[] digest = sha256.digest(codeVerifier.getBytes(StandardCharsets.US_ASCII));
+String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(digest);
+```
+
+생성한 값은 다음 예시로 검증할 수 있습니다.
+
+|항목 |값 |
+|:--:|-----|
+|code_verifier |dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk |
+|code_challenge |E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM |
+
+## 3.6 네이버의 로그인오픈 API의 이용
 로그인을 해야 사용할 수 있는 네이버의 다양한 오픈 API들을 사용할 수 있습니다. 여기에서는 그 중 주요 세 가지 로그인 오픈 API 에 대해 설명합니다.
 
-### 3.5.1 카페 오픈 API
+### 3.6.1 카페 오픈 API
 
 이제 카페 API를 통해 서비스에서부터 공식카페까지 자연스럽게 연결할 수 있습니다.<br/>
 대한민국 대표 커뮤니티, 네이버 카페의 접근성을 높여 운영하시는 서비스의 커뮤니티를 더욱 알차게 만들어 보세요! 
@@ -594,7 +800,7 @@ curl  -XGET "https://openapi.naver.com/v1/nid/me" \
 
 [카페 오픈 API 개발가이드 바로가기 >](/cafe-api/cafe-api.md)
 
-### 3.5.2 캘린더 오픈 API
+### 3.6.2 캘린더 오픈 API
 
 캘린더 API를 통해 네이버 로그인 연동 유저의 네이버 캘린더에 일정을 등록하고 일정 미리 알림을 받을 수 있습니다.<br/>
 1200만 다운로드에 빛나는 1위 캘린더앱 ‘네이버 캘린더’를 통해 유저에게 주요 일정도 홍보하고 서비스 참여도도 높이세요! 
@@ -604,250 +810,11 @@ curl  -XGET "https://openapi.naver.com/v1/nid/me" \
 [캘린더 오픈 API 개발가이드 바로가기 >](/calendar-api/calendar-api.md)
 
 
-# 4. 시스템에 네이버 로그인 정보 유지
+# 4. 네이버 로그인 사용자 프로필 갱신 및 재인증
 
-## 4.1 기존 로그인 시스템에 네이버 로그인 적용하기
+## 4.1 네이버 로그인 사용자의 프로필 갱신
 
-많은 서비스들이 이미 회원 체계와 로그인 시스템을 가지고 있습니다. 이러한 환경에서도 네이버 로그인을 적용하여 기존의 로그인과 동일하게 동작하도록 처리할 수 있습니다. 
-
-### 4.1.1 Database의 구성
-
-일반적인 회원 시스템은 사용자 개인정보와 아이디 비밀번호를 지닌 구조일 것입니다.<br/>
-네이버 로그인은 아이디/비밀번호를 통해 인증을 수행하는 구조가 아니기때문에 기존 회원 시스템을 변경해야할 필요가 있습니다.<br/>
-네이버 로그인 사용자 정보를 기존 회원정보 시스템에 저장하기 위해서는 다음과 같이 데이터베이스 변경작업이 필요합니다.
-
-
-***일반적인 회원 데이터베이스 구조***
-
-![simple_login_database_model.png](./images/simple_login_database_model.png)
-
-***테이블 구조 및 테이블 생성 SQL예시(MYSQL)***
-
-```sql
-CREATE  TABLE `USERS` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `username` VARCHAR(50) NULL ,
-  `password` VARCHAR(50) NULL ,
-  `email` VARCHAR(100) NULL ,
-  `nickname` VARCHAR(50) NULL ,
-  `mobile` VARCHAR(20) NULL ,
-  `create_date` DATETIME NULL ,
-  `modify_date` DATETIME NULL ,
-  PRIMARY KEY (`id`) ,
-  INDEX `idx1_username` (`username` ASC) ,
-  INDEX `idx2_email` (`email` ASC) 
-);
-```
-
-```shell
-mysql> desc USERS;
-+-------------+--------------+------+-----+---------+----------------+
-| Field       | Type         | Null | Key | Default | Extra          |
-+-------------+--------------+------+-----+---------+----------------+
-| id          | int(11)      | NO   | PRI | NULL    | auto_increment |
-| username    | varchar(50)  | YES  | MUL | NULL    |                |
-| password    | varchar(50)  | YES  |     | NULL    |                |
-| email       | varchar(100) | YES  | MUL | NULL    |                |
-| nickname    | varchar(50)  | YES  |     | NULL    |                |
-| mobile      | varchar(20)  | YES  |     | NULL    |                |
-| create_date | datetime     | YES  |     | NULL    |                |
-| modify_date | datetime     | YES  |     | NULL    |                |
-+-------------+--------------+------+-----+---------+----------------+
-8 rows in set (0.00 sec)
-```
-
-***회원 가입 및 회원정보 조회 SQL***
-
-```html
-  <select id="selectUserById" resultMap="userResultMap">
-    select id, username, password, email, nickname, mobile from users
-    where id = #{id}
-  </select>
-
-  <select id="selectUserByUserName" resultMap="userResultMap">
-    select id, username, password, email, nickname, mobile from users
-    where username = #{userName}
-  </select>
-  
-  <insert id="insertNormalUser" parameterType="User">
-    insert into  users(username, password, email, nickname, mobile, create_date, modify_date )
-      values  (#{userName}, #{password},#{email}, #{nickName}, #{mobile}, now(), now())
-    <selectKey resultType="int" keyProperty="id" order="AFTER">
-      SELECT LAST_INSERT_ID()
-    </selectKey>
-  </insert>
-```
-
-네이버 로그인을 적용하게 되면 위의 회원 정보 데이터베이스 환경에서 네이버 로그인 사용자 정보를 연동할수 있는 별도의 테이블 구성이 필요합니다.<br/>
-네이버 로그인 연동 사용자의 프로필 정보를 이용하여 기존 사용자 정보를 매핑하거나 신규 사용자로 등록하는것이 가능합니다.<br/>
-데이터베이스는 일반적으로 아래와 같이 구성이 가능합니다.
-
-***네이버 로그인 연동을 위한 테이블 구성***
-
-![extern_table_for_sns_login.png](./images/extern_table_for_sns_login.png)
-
-
-***네이버 로그인 사용자 정보를 저장하기 위한 테이블 구조 및 생성 SQL예시(MYSQL)***
-
-```sql
-CREATE TABLE `SNS_INFO` (
-  `id` int(11) NOT NULL,
-  `sns_id` varchar(255) NOT NULL,
-  `sns_type` varchar(10)  NULL,
-  `sns_name` varchar(255)  NULL,
-  `sns_profile` varchar(255)  NULL,
-  `sns_connect_date` datetime  NULL,
-  KEY `idx01_id` (`id`),
-  KEY `idx02_sns_id` (`sns_id`),
-  CONSTRAINT `id` FOREIGN KEY (`id`) REFERENCES `USERS` (`id`)
-);
-```
-
-```shell
-mysql> desc SNS_INFO;
-+------------------+--------------+------+-----+---------+-------+
-| Field            | Type         | Null | Key | Default | Extra |
-+------------------+--------------+------+-----+---------+-------+
-| id               | int(11)      | NO   | MUL | NULL    |       |
-| sns_id           | varchar(255) | NO   | MUL | NULL    |       |
-| sns_type         | varchar(10)  | YES  |     | NULL    |       |
-| sns_name         | varchar(255) | YES  |     | NULL    |       |
-| sns_profile      | varchar(255) | YES  |     | NULL    |       |
-| sns_connect_date | datetime     | YES  |     | NULL    |       |
-+------------------+--------------+------+-----+---------+-------+
-6 rows in set (0.01 sec)
-```
-
-
-### 4.1.2 사용자 연동 처리 및 로그인 처리
-
-네이버 로그인을 적용하였다면 ID/PW 대신 네이버 로그인을 통해서 로그인 처리가 가능합니다.<br/>
-프로필 정보로 전달받은 사용자 유니크 ID정보를 앞서 데이터베이스에 저장하였고 또 이 정보를 데이터베이스의 키로 사용하였기때문에 아래와 같이 사용자 유니크 ID정보로 사용자 정보를 조회할 수 있습니다.
-```html
-  <select id="selectSnsUserBySnsId" resultMap="snsUserResultMap">
-    select a.username,
-    a.email,
-    a.nickname,
-    a.create_date,
-    a.modify_date,
-    b.sns_id,
-    b.sns_type,
-    b.sns_name,
-    b.sns_profile,
-    b.sns_connect_date
-    from users a,
-    sns_info b
-    where
-    a.id = b.id
-    AND b.sns_id = #{snsId}
-  </select>
-```
-
-사용자에 대한 인증은 네이버 로그인을 통한 인증으로 대체가 되었기 때문에 비밀번호에 대한 검증이 추가로 필요하지 않습니다.<br/>
-사용자에 대한 조회가 완료되었을 경우 세션에 로그인 정보를 발행하거나 쿠키로 로그인 정보를 발행하여 로그인 상태로 만들 수 있습니다.
-
-## 4.2 신규 시스템에 네이버 로그인 적용하기
-
-### 4.2.1 Database의 구성
-
-신규 서비스에 네이버 로그인을 통한 회원 체계를 구성하기 위해서는 회원 정보를 저장할 데이터베이스가 마련이 되어야합니다.<br/>
-회원 정보를 저장하거나 조회할수 있는 기능이 기본적으로 구현이 되어있어야 하기때문에 아래와 같은 형태의 간단한 회원정보 데이터 베이스를 구성을 하고 필요에 따라 또는 서비스의 정책에 따라 변경하면 됩니다.
-
-***네이버 로그인 연동을 위한 테이블 구성***
-
-![db_scheme_01.png](./images/db_scheme_01.png)
-
-***네이버 로그인 사용자 정보를 저장하기 위한 테이블 구조 및 생성 SQL예시(MYSQL)***
-
-```sql
-CREATE  TABLE `USERS` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `username` VARCHAR(50) NULL ,
-  `email` VARCHAR(100) NULL ,
-  `nickname` VARCHAR(50) NULL ,
-  `sns_id` VARCHAR(255) NULL ,
-  `sns_type` varchar(10)  NULL,
-  `sns_profile` varchar(255)  NULL,
-  `create_date` DATETIME NULL ,
-  `modify_date` DATETIME NULL ,
-  PRIMARY KEY (`id`) ,
-  INDEX `idx1_username` (`username` ASC) ,
-  INDEX `idx2_email` (`email` ASC),
-  INDEX `idx3_sns_id` (`sns_id` ASC), 
-);
-```
-
-```shell
-mysql> desc USERS;
-+-------------+--------------+------+-----+---------+----------------+
-| Field       | Type         | Null | Key | Default | Extra          |
-+-------------+--------------+------+-----+---------+----------------+
-| id          | int(11)      | NO   | PRI | NULL    | auto_increment |
-| username    | varchar(50)  | YES  | MUL | NULL    |                |
-| email       | varchar(100) | YES  | MUL | NULL    |                |
-| nickname    | varchar(50)  | YES  |     | NULL    |                |
-| sns_id      | varchar(255  | YES  |     | NULL    |                |
-| sns_type    | varchar(10)  | YES  |     | NULL    |                |
-| sns_profile | varchar(255) | YES  |     | NULL    |                |
-| create_date | datetime     | YES  |     | NULL    |                |
-| modify_date | datetime     | YES  |     | NULL    |                |
-+-------------+--------------+------+-----+---------+----------------+
-8 rows in set (0.00 sec)
-```
-
-
-### 4.2.2 네이버 로그인을 통한 회원 가입
-
-네이버 로그인을 통하여 얻은 사용자 프로필 정보 중 사용자 유니크 ID 정보를 이용하여 사용자를 식별할 수 있습니다.<br/>
-이 식별값은 사용자가 이미 가입한 사용자인지 신규 연동 사용자인지 확인할수 있는 중요한 정보로써 데이터베이스의 키로 사용할 수 있습니다.
-
-```html
-  <insert id="insertSnsUser" parameterType="SnsUser">
-    insert into
-    sns_info(id, sns_id, sns_type, sns_name, sns_profile,
-    sns_connect_date)
-    values (#{id}, #{snsId}, #{snsType}, #{snsName}, #{snsProfile}, now() )
-  </insert>
-```
-
-네이버 로그인 프로필 정보는 사용자 정보를 대체할수 있는 정보로 활용할 수 있으며 추가적으로 필요한 정보는 별도의 입력화면을 통해 입력 받는것도 가능합니다.
-
-
-### 4.2.3 네이버 로그인을 통한 로그인 / 로그아웃의 구현 
-
-네이버 로그인을 적용하였다면 ID/PW 대신 네이버 로그인을 통해서 로그인 처리가 가능합니다.<br/>
-프로필 정보로 전달받은 사용자 유니크 ID정보를 앞서 데이터베이스에 저장하였고 또 이 정보를 데이터베이스의 키로 사용하였기때문에 아래와 같이 사용자 유니크 ID정보로 사용자 정보를 조회할 수 있습니다.
-
-```html
-  <select id="selectSnsUserBySnsId" resultMap="snsUserResultMap">
-    select a.username,
-    a.email,
-    a.nickname,
-    a.create_date,
-    a.modify_date,
-    b.sns_id,
-    b.sns_type,
-    b.sns_name,
-    b.sns_profile,
-    b.sns_connect_date
-    from users a,
-    sns_info b
-    where
-    a.id = b.id
-    AND b.sns_id = #{snsId}
-  </select>
-```
-
-사용자에 대한 인증은 네이버 로그인을 통한 인증으로 대체가 되었기 때문에 비밀번호에 대한 검증이 추가로 필요하지 않습니다.<br/>
-사용자에 대한 조회가 완료되었을 경우 세션에 로그인 정보를 발행하거나 쿠키로 로그인 정보를 발행하여 로그인 상태로 만들 수 있습니다.
-
-
-
-# 5. 네이버 로그인 사용자 프로필 갱신 및 재인증
-
-## 5.1 네이버 로그인 사용자의 프로필 갱신
-
-### 5.1.1 접근 토큰에 대하여
+### 4.1.1 접근 토큰에 대하여
 
 접근 토큰 발급 API를 통하여 접근 토큰 및 갱신 토큰을 발급받을수 있습니다.<br/>
 접근 토큰은 다음과 같은 형식으로 이루어져 있습니다.<br/>
@@ -902,7 +869,7 @@ Authorization: Bearer ACCESS_TOKEN
 ```
 
 
-### 5.1.2 갱신 토큰에 대하여
+### 4.1.2 갱신 토큰에 대하여
 
 접근 토큰은 접근 토큰 발급API를 통해 발급받은 시점부터 expires_in(초) 만큼만 유효합니다.<br/>
 즉 발급 후 expires_in( 기본 3600초/ 1시간) 이내에만 사용이 가능하며 expires_in(초) 만큼의 시간이 지나게 되면 해당 접근 토큰은 더 이상 사용할 수 없습니다.
@@ -943,7 +910,7 @@ https://nid.naver.com/oauth2.0/token?grant_type=refresh_token&client_id=CLIENT_I
 |token_type|String|Y|토큰 타입 (bearer) |
 |expires_in|String|Y|접근토큰 유효성 체크 결과 메시지|
 
-### 5.1.3 접근 토큰 만료와 갱신 주기. 프로필 정보의 갱신
+### 4.1.3 접근 토큰 만료와 갱신 주기. 프로필 정보의 갱신
 
 접근 토큰은 만료일자에 따라 또는 접근 토큰 갱신, 삭제 등의 동작에 따라 유효하지 않게 될 수 있습니다.<br/>
 유효하지 않은 접근 토큰으로는 프로필 정보를 조회하거나 로그인 OpenAPI를 호출할 수 없습니다.<br/>
@@ -989,7 +956,7 @@ curl  -XGET "https://openapi.naver.com/v1/nid/verify" \
 
 
 
-### 5.1.4 프로필의 갱신       
+### 4.1.4 프로필의 갱신       
 
 네이버 로그인 사용자의 프로필 정보는 네이버 사용자의 정보 변경 여부에 따라 일부 정보가 변경될 수 있습니다.<br/>
 변경이 가능한 정보는 다음과 같습니다.
@@ -1007,7 +974,7 @@ curl  -XGET "https://openapi.naver.com/v1/nid/verify" \
 사용자 정보가 변경이 되는 경우 네이버에서는 서비스에게 이 사실을 별도로 알려주지는 않고 있습니다.<br/>
 따라서 주기적으로 또는 사용자 로그인이 발생할 때마다 프로필 정보를 조회하여 갱신하는것을 권장하고 있습니다.
 
-### 5.1.5 사용자가 거부한 프로필 권한에 대하여 다시 동의를 수행하는 경우 
+### 4.1.5 사용자가 거부한 프로필 권한에 대하여 다시 동의를 수행하는 경우 
 
 사용자는 네이버 로그인 최초 연동 동의과정에서 특정 프로필 항목에 대하여 ***제공하지않음***으로 선택할 수 있습니다. 이러한 경우 제공이 거부된 프로필 항목에 대해서는 프로필 조회로 정보를 얻을 수 없습니다. <br />
 제공이 거부된 프로필 항목이 서비스 이용에 반드시 필요한 항목일 경우에는 사용자로 하여금 다시한번 동의로 선택하도록 **재동의**를 수행하는것이 가능합니다. 
@@ -1039,9 +1006,9 @@ https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=CLIENT_ID&
 위의 동작은 사용자가 권한을 거부한 경우에 대하여 다시한번 확인을 요청하는것이기 때문에 서비스에서 우선적으로 ***해당 항목이 반드시 필요한 사유***에 대해 충분히 고지하고 인증을 요청하시기 바랍니다.
 
 
-## 5.2 재인증
+## 4.2 재인증
 
-### 5.2.1 사용자 재인증이 필요한 경우
+### 4.2.1 사용자 재인증이 필요한 경우
 
 접근 토큰이 유효하더라도 사용자로 하여금 다시한번 인증을 수행하여 계정보안 수준을 높이고자 할때, 
 네이버 로그인 재인증을 통해서 네이버 사용자 인증을 수행할수 있습니다.
@@ -1066,6 +1033,7 @@ https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=CLIENT_ID&
 | 메서드 | 요청 URL | 출력 포맷 | 설명 | 
 | :--: | ----- | :--: | --- |
 | GET / POST   |https://nid.naver.com/oauth2.0/authorize |  URL 리다이렉트   | 네이버 로그인 인증 요청|
+| GET / POST   |https://nid.naver.com/oauth2/authorize |  URL 리다이렉트   | OIDC 네이버 로그인 인증 요청|
 
 ***요청 변수 정보***
 
@@ -1086,57 +1054,133 @@ https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=CLIENT_ID&
 이후 용법은 네이버 로그인 인증과 동일합니다.<br/>
 네이버 로그인 인증 명세 바로가기
 
-## 5.3 네이버 로그인 연동 해제 
+## 4.3 네이버 Token Revocation(토큰 폐기)
 
-### 5.3.1 네이버 로그인 연동 해제가 필요한 경우
+### 4.3.1 네이버 Token Revocation(토큰 폐기)이 필요한 경우
+
+* 기존에는 '네이버 로그인 연동 해제'로 안내하였으나, OAuth 2.0 프로토콜의 표준 용어인 Token Revocation(토큰 폐기)로 변경함
 
 사용자가 서비스를 더이상 이용하지 않거나 (서비스 탈퇴) 네이버 로그인의 연동을 더이상 이용하지 않을 경우 (연동 해제)<br/>
-네이버 로그인 연동 해제 API를 통해 연결 관계를 끊을 수 있습니다.
+네이버 로그인 연동 해제 API(Token Revocation API)를 통해 연결 관계를 끊을 수 있습니다.
 
-연동 해제 API를 통해 성공적으로 연동이 해제되면 다음과 같이 변경사항이 적용됩니다.
+연동 해제 API를 성공적으로 호출하면 다음과 같은 변경사항이 적용됩니다.
 
-* 앞서 발급받은 접근토큰과 갱신토큰은 API호출 즉시 만료처리됩니다. (더이상 접근토큰 및 갱신토큰을 이용할 수 없습니다.)
-* 네이버의 "내정보 > 연결된 서비스 관리" 의 네이버 로그인 연동 목록에서 항목이 제거됩니다.
-* 연동 해제 이후 사용자가 다시 연동을 수행할 수 있으며 연동 과정에서 사용자 동의를 새로이 받게 됩니다.
+* 앞서 발급받은 액세스 토큰(Access Token)과 갱신 토큰(Refresh Token)은 API호출 즉시 OAuth 2.0 RFC 7009 Token Revocation 규격에 따라 즉시 만료되며, 더 이상 사용할 수 없습니다.
+* 네이버의 "내정보 > 연결된 서비스 관리"에서 해당 서비스의 로그인 연동 항목이 삭제됩니다.
+* 연동 해제 이후 사용자는 다시 연동을 수행할 수 있으며, 연동 과정에서 새로운 사용자 동의 절차가 진행됩니다.
 
-연동 해제는 아래와 같이 이용 가능합니다.
+Token Revocation(토큰폐기)는 `/oauth2.0/revoke` 엔드포인트로 이용할 수 있습니다. 발급된 접근 토큰(access_token) 또는 갱신 토큰(refresh_token)을 폐기할 수 있습니다.<br/>
+폐기 대상 토큰을 `token_type_hint` 파라미터로 지정하면, 네이버 서버는 해당 토큰뿐 아니라 연결된 쌍의 토큰까지 함께 폐기(cascade) 처리합니다.
+
+* `token_type_hint=access_token` (또는 미지정): 입력한 token을 access_token으로 간주하여 폐기. 연결된 refresh_token도 함께 폐기됨
+* `token_type_hint=refresh_token`: 입력한 token을 refresh_token으로 간주하여 폐기. 연결된 access_token도 함께 폐기됨
 
 ***요청 URL 정보***
 
-| 메서드 | 요청 URL | 출력 포맷 | 설명 | 
-| :--: | ----- | :--: | --- |
-| GET / POST   |https://nid.naver.com/oauth2.0/token |  JSON  | 접근토큰을 이용한 연결해제 요청  |
+| 메서드 | 요청 URL | 출력 포맷 | 설명 |
+|:--:|-----|:-:| --- |
+| POST | https://nid.naver.com/oauth2.0/revoke | JSON | 토큰 폐기 요청 |
 
 ***요청 변수 정보***
 
-| 요청 변수명 |타입 |필수 여부 |기본값 |설명 |
+| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
 | :---: | :---: | :---: | :---: | ---------- |
-| client_id |string |Y |- |애플리케이션 등록 시 발급받은 Client ID 값 |
-| client_secret |string |Y |- |애플리케이션 등록 시 발급받은 Client Secret 값 |
-| access_token |string |Y |- |유효한 접근토큰 값|
-| grant_type |string |Y |- | 요청 타입. delete 으로 설정 |
-
+| client_id | string | Y | - | 애플리케이션 등록 시 발급받은 Client ID 값 |
+| client_secret | string | Y | - | 애플리케이션 등록 시 발급받은 Client Secret 값 |
+| token | string | Y | - | 폐기 대상 토큰(access_token 또는 refresh_token) |
+| token_type_hint | string | N | access_token | 폐기 대상 토큰의 타입 힌트. `access_token` 또는 `refresh_token` 지정 가능. 미지정 시 `access_token`으로 간주 |
 
 ***요청문 샘플***
 
-```text
-https://nid.naver.com/oauth2.0/token?grant_type=delete&client_id=CLIENT_ID&client_secret=CLIENT_SECRET&access_token=ACCESS_TOKEN
+```shell
+curl -X POST "https://nid.naver.com/oauth2.0/revoke" \
+     -d "client_id=CLIENT_ID" \
+     -d "client_secret=CLIENT_SECRET" \
+     -d "token=ACCESS_TOKEN_OR_REFRESH_TOKEN" \
+     -d "token_type_hint=access_token"
 ```
 
-***출력 결과***
+***응답 정보***
 
-|필드|타입|필수 여부|설명|
-|:---:|:---:|:---:|----------|
-|access_token|String|Y|삭제처리된 접근토큰  |
-|result|String|Y| 처리결과 (success) |
+정상 처리 시 본문 없이 HTTP 200을 반환합니다. 폐기에 실패하거나 입력값이 유효하지 않은 경우 HTTP 상태 코드와 함께 `error`, `error_description` 필드를 JSON 본문으로 반환합니다.
 
+| 상태 코드 | error | 설명 |
+| :---: | :--- | :--- |
+| 200 | - | 폐기 성공. 또는 token이 이미 폐기되었거나 존재하지 않는 경우 |
+| 400 | invalid_request | 필수 파라미터 누락 등 요청 형식이 유효하지 않은 경우 |
+| 401 | unauthorized_client | client_id/client_secret 인증 실패 |
+| 503 | temporarily_unavailable | 일시적 인프라 장애. 재시도 가능 |
+
+***응답 본문 예시 (실패 시)***
+
+```json
+{
+  "error": "unauthorized_client",
+  "error_description": "Client authentication failed."
+}
+```
 
 **중요**
 
-연동 해제 API에 사용되는 접근토큰은 반드시 유효한 접근토큰을 이용하여야 합니다.(만료된 토큰이나 존재하지 않는 토큰으로 연동해제 불가)<br/>
-따라서 연동 해제를 수행하기 전에 접근토큰의 유효성을 점검하고 5.1의 접근토큰 갱신 과정에 따라 접근토큰을 갱신하는것을 권장합니다.
+* 본 API는 입력한 토큰의 유효성과 무관하게, 폐기 자체가 정상 수행되면 200을 반환합니다. 따라서 클라이언트는 응답 본문이 아닌 HTTP 상태 코드를 기준으로 결과를 판단해야 합니다.
+* `token_type_hint`를 잘못 지정하더라도 서버는 실제 토큰 타입을 기준으로 폐기를 시도합니다. 다만 정확한 힌트를 전달하면 처리 효율이 높아집니다.
 
-## 5.4 네이버 로그인 연결 끊기 알림 받기
+### 4.3.2 OIDC로 연동한 경우의 Token Revocation(토큰 폐기)
+
+Open ID Connect(3.5)로 네이버 로그인을 연동한 애플리케이션은 `/oauth2/revoke` 엔드포인트로 토큰을 폐기합니다.<br/>
+폐기 대상과 `token_type_hint`의 동작은 4.3.1과 동일합니다. 접근 토큰(access_token) 또는 갱신 토큰(refresh_token) 중 하나를 전달하면 연결된 쌍의 토큰까지 함께 폐기됩니다.
+
+4.3.1의 `/oauth2.0/revoke`와 다른 점은 다음과 같습니다.
+
+* 요청 URL의 path가 `/oauth2/revoke`입니다. 요청 URL은 OIDC configuration 정보(3.5.2)의 `revocation_endpoint` 항목으로도 확인할 수 있습니다.
+* 클라이언트 인증에 실패하면 `unauthorized_client`가 아닌 `invalid_client` 에러 코드를 반환합니다.
+
+***요청 URL 정보***
+
+| 메서드 | 요청 URL | 출력 포맷 | 설명 |
+|:--:|-----|:-:| --- |
+| POST | https://nid.naver.com/oauth2/revoke | JSON | 토큰 폐기 요청 |
+
+***요청 변수 정보***
+
+요청 변수는 `application/x-www-form-urlencoded` 형식의 요청 본문으로 전달합니다.
+
+| 요청 변수명 | 타입 | 필수 여부 | 기본값 | 설명 |
+| :---: | :---: | :---: | :---: | ---------- |
+| client_id | string | Y | - | 애플리케이션 등록 시 발급받은 Client ID 값 |
+| client_secret | string | N | - | 애플리케이션 등록 시 발급받은 Client Secret 값. public client로 등록된 애플리케이션은 생략 가능 |
+| token | string | Y | - | 폐기 대상 토큰(access_token 또는 refresh_token) |
+| token_type_hint | string | N | access_token | 폐기 대상 토큰의 타입 힌트. `access_token` 또는 `refresh_token` 지정 가능. 미지정 시 `access_token`으로 간주 |
+
+***요청문 샘플***
+
+```shell
+curl -X POST "https://nid.naver.com/oauth2/revoke" \
+     -d "client_id=CLIENT_ID" \
+     -d "client_secret=CLIENT_SECRET" \
+     -d "token=ACCESS_TOKEN_OR_REFRESH_TOKEN" \
+     -d "token_type_hint=access_token"
+```
+
+***응답 정보***
+
+정상 처리 시 본문 없이 HTTP 200을 반환합니다. 요청이 거절된 경우 HTTP 상태 코드와 함께 `error` 필드를 JSON 본문으로 반환합니다. `error_description` 필드는 에러에 따라 포함되지 않을 수 있습니다.
+
+| 상태 코드 | error | 설명 |
+| :---: | :--- | :--- |
+| 200 | - | 폐기 성공. 또는 token이 이미 폐기되었거나 존재하지 않는 경우 |
+| 400 | invalid_request | token 누락 등 요청 형식이 유효하지 않은 경우 |
+| 401 | invalid_client | client_id/client_secret 인증 실패. public client가 아닌 애플리케이션이 client_secret을 생략한 경우 포함 |
+
+***응답 본문 예시 (실패 시)***
+
+```json
+{
+  "error": "invalid_client"
+}
+```
+
+## 4.4 네이버 로그인 연결 끊기 알림 받기
 
 네이버 로그인 연동 사용자가 다음의 유형으로 서비스를 더이상 이용하지 않을때, 서비스에서는 사용자의 연동 해제 상태에 대한 알림을 받을 수 있습니다.
 
@@ -1148,7 +1192,7 @@ https://nid.naver.com/oauth2.0/token?grant_type=delete&client_id=CLIENT_ID&clien
 * 네이버 개발자센터 > 애플리케이션 > API 설정 > 연결끊기 Callback URL 항목에 알림을 받을 API의 주소를 설정해야합니다.
 * 연결 끊기 API에 대한 처리가 구현이 되어야합니다.
 
-### 5.4.1 네이버 로그인 연결 끊기 알림 API 명세 
+### 4.4.1 네이버 로그인 연결 끊기 알림 API 명세 
 
 아래의 규격에 따라 API를 개발하여, 네이버에 제공해야합니다. 네이버는 제공된 URL정보를 통해 API를 호출합니다.
 
@@ -1201,7 +1245,7 @@ application/x-www-form-urlencoded
 |50x| Internal Server Error | 내부 서버 오류로 인한 호출 실패 |
 
 
-### 5.4.2 이용자 고유 식별정보 암호화 전송
+### 4.4.2 이용자 고유 식별정보 암호화 전송
 
 네이버 로그인 연결 끊기 알림 API호출에 사용되는 정보는 이용자 고유 식별정보를 담고있기때문에, 암호화를 통해 안전하게 처리된 후 전송합니다.
 전달된 정보는 미리 정해진 규약을 통해 복호화 처리 후 이용 가능합니다.
@@ -1334,7 +1378,7 @@ public static String doDecryptWithPkcs5(final String encrypted,
 
 ~~~
 
-### 5.4.3 네이버 로그인 연결 끊기 알림 API 위변조 방지를 위한 HMAC 처리
+### 4.4.3 네이버 로그인 연결 끊기 알림 API 위변조 방지를 위한 HMAC 처리
 
 네이버 로그인 연결 끊기 알림 API 요청에 대한 위/변조 방지 및 무결성 검증을 위하여 HMAC Signature를 추가로 파라미터로 전달합니다. 서명값 검증을 통해 안전하게 처리하도록 합니다.
 
@@ -1417,11 +1461,11 @@ public static String generateMac(final String signatureBaseString,
 
 
 
-# 6. 네이버 로그인 부가 기능
+# 5. 네이버 로그인 부가 기능
 
-## 6.1 네이버앱에서 서비스 자동로그인 처리
+## 5.1 네이버앱에서 서비스 자동로그인 처리
 
-### 6.1.1 서비스 자동로그인이란
+### 5.1.1 서비스 자동로그인이란
 
 네이버 로그인을 통해 서비스를 이용한적이 있는 사용자가 네이버앱에서 서비스를 접근하는 경우, 사용자의 이용편의를 위하여 서비스에 자동으로 로그인된 상태로 전환하는 기능입니다.  
 
@@ -1439,11 +1483,11 @@ public static String generateMac(final String signatureBaseString,
 4. 로그인 완료
 
 
-### 6.1.2 제약사항
+### 5.1.2 제약사항
 
 본 기능은 "네이버앱"에서 서비스의 웹페이지를 접근하는 경우에만 수행이 가능한 기능합니다.
 
-### 6.1.3 네이버앱 판별 조건 
+### 5.1.3 네이버앱 판별 조건 
 
 네이버앱의 경우 특정 형식의 User-Agent를 지니고 있습니다. 따라서, 요청헤더의 User-Agent헤더를 통해 네이버앱 여부를 판별 가능합니다.
 
@@ -1459,7 +1503,7 @@ User-Agent 에 다음의 문자열이 포함되는지 확인
 Mozilla/5.0 (iPhone; CPU iPhone OS like Mac OS X) AppleWebKit/605.1.15 NAVER(inapp; search; 620; 10.10.2; XR)
 ```
 
-### 6.1.4 서비스 자동 로그인 명세
+### 5.1.4 서비스 자동 로그인 명세
 
 6.1.3의 조건에 부합하는 경우, 서비스에서는 302 redirect 처리 또는 javascript location replace 처리 등으로 사용자를 인증페이지로 이동시킵니다.
 
@@ -1487,7 +1531,7 @@ https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=CLIENT_ID&
 
 요청이 정상적으로 처리되면 recirect_uri (callback url) 로 처리 결과를 포함하여 페이지 Redirect 처리 됩니다. 정상적으로 자동로그인 대상으로 처리가 된 경우, 네이버 로그인 연동 callback 처리와 동일하게 처리하면 됩니다. (access token 발급 처리 후 로그인 처리)
 
-### 6.1.5 오류 상태와 오류 코드 정의
+### 5.1.5 오류 상태와 오류 코드 정의
 
 정상적으로 자동로그인을 처리할 수 없는 경우에는 callback 페이지에 오류 코드를 파라미터로 전달합니다.
 
@@ -1509,24 +1553,24 @@ https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=CLIENT_ID&
 자동 로그인 처리 실패에 대한 오류코드를 콜백으로 전달받은 경우, 기존과 동일하게 로그인 버튼을 통해 로그인 할 수 있도록 처리가 필요합니다.
 
 
-## 6.2 네이버 로그인 플러스
+## 5.2 네이버 로그인 플러스
 
 '네이버 로그인 플러스'는 서비스 가입에 필요한 약관 동의 대행 기능과 회원에게 마케팅 메시지 발송을 위한 톡톡 채널 연결까지 한번에 할 수 있는 기능입니다. 네이버 로그인 플러스를 적용하면 복잡한 가입 절차 없이 손쉽게 회원을 확보하고, 확보한 회원을 대상으로 네이버 톡톡을 이용해 다양한 마케팅/광고 메시지를 보낼 수 있습니다.
 
 
-### 6.2.1 서비스 약관 동의 대행
-#### 6.2.1.1 서비스 약관 동의 대행 기능이란?
+### 5.2.1 서비스 약관 동의 대행
+#### 5.2.1.1 서비스 약관 동의 대행 기능이란?
 
 네이버 로그인은 사용자 로그인 연동 외에 서비스의 이용에 필수적으로 필요한 "약관동의" 절차를 대행하는 기능을 제공하고 있습니다. 복잡한 동의 과정을 네이버 로그인을 통해 쉽고 편하게 제공하여 사용자의 편의를 높일 수 있습니다.
 
-#### 6.2.1.2 약관 동의 대행 연동 전 확인 사항
+#### 5.2.1.2 약관 동의 대행 연동 전 확인 사항
 
 - 개발가이드를 숙지하여, 네이버 로그인  연동에 필요한 사항들을 미리 점검합니다.
 - 네이버 개발자센터를 통해 애플리케이션을 등록합니다. 
 - 개발자센터의 "서비스 약관정보" 메뉴를 통해 약관동의 대행에 필요한 정보를 등록할 수 있습니다.
 - 서비스 약관 정보가 허위로 등록되거나 실제 서비스의 약관과 다를 경우 검수가 반려될 수 있으며, 또한 이미 서비스 이용중이더라도 "적용사"의 귀책사유로 이용이 제한될 수 있습니다.
 
-#### 6.2.1.3 주요 설정 정보
+#### 5.2.1.3 주요 설정 정보
 
 * 만 14세 이상만 가입 가능 
 	* 만 14세 미만 사용자에게 서비스를 제공하지 않는 경우 '만 14세 이상만 가입 가능' 설정을 할 수 있습니다.
@@ -1538,17 +1582,17 @@ https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=CLIENT_ID&
 	* 약관 태그 : 약관을 구분하는데 필요한 값
 	* 필수/선택 여부 : '필수동의'는 사용자가 동의하지 않을 경우 가입이 불가하며, '선택동의'는 사용자가 동의하지 않아도 가입을 진행할 수 있습니다.
 
-### 6.2.1.4 약관 동의 대행 설정 화면 예시
+### 5.2.1.4 약관 동의 대행 설정 화면 예시
 
-![img_set_agreement_01.png](./images/img_set_agreement_01.png)
-
-
-### 6.2.1.5 약관 동의 대행 이용 화면 예시
-
-![img_agreement_example.png](./images/img_agreement_example.png)
+![img_naverid_33](./images/img_naverid_33.png)
 
 
-### 6.2.1.6 약관 동의 대행 사용자의 동의 여부 확인
+### 5.2.1.5 약관 동의 대행 이용 화면 예시
+
+![img_naverid_34](./images/img_naverid_34.png)
+
+
+### 5.2.1.6 약관 동의 대행 사용자의 동의 여부 확인
 
 네이버 로그인 연동 이용자의 서비스 약관동의 상태 정보를 조회합니다. 약관 동의 대행을 설정한 애플리케이션에 한하여 조회기능을 제공합니다.
 
@@ -1664,9 +1708,9 @@ curl  -XGET "https://openapi.naver.com/v1/nid/agreement" \
 }
 ```
 
-### 6.2.2 네이버 톡톡 연결을 통한 마케팅 정보 수신 동의 기능
+### 5.2.2 네이버 톡톡 연결을 통한 마케팅 정보 수신 동의 기능
 
-#### 6.2.2.1 네이버 톡톡 연결 기능이란?
+#### 5.2.2.1 네이버 톡톡 연결 기능이란?
 
 네이버 로그인 애플리케이션과 네이버 톡톡 계정을 연결하면, 네이버 로그인 동의창에서 톡톡 ‘알림받기’에 대한 동의(마케팅 정보 수신 동의)를 한번에 받을 수 있고, ‘알림받기’에 동의한 사용자들에게 [톡톡파트너센터](https://partner.talk.naver.com/)에서 서비스 소식 및 마케팅 메시지를 발송할 수 있습니다. 이제 네이버 로그인-톡톡 연결을 통해 마케팅 정보 수신 동의 고객을 효율적으로 모으고 마케팅 메시지를 보내보세요! 
 
@@ -1674,19 +1718,19 @@ curl  -XGET "https://openapi.naver.com/v1/nid/agreement" \
 [톡톡파트너센터에서 마케팅 메시지 발송하는 법 바로가기 >](https://blog.naver.com/naver_talk/220544102116)
 
 
-#### 6.2.2.2 톡톡 연결 전 확인 사항
+#### 5.2.2.2 톡톡 연결 전 확인 사항
 
 * 개발가이드를 숙지하여, 네이버 로그인 연동에 필요한 사항들을 미리 점검합니다.
 * 네이버 개발자센터를 통해 애플리케이션을 등록합니다.
 * 네이버 [톡톡파트너센터](https://partner.talk.naver.com/)를 통해 톡톡 계정을 생성합니다. 기존에 사용중인 톡톡 계정이 있다면 해당 계정 정보를 확인하여 연결을 준비합니다.
 
-#### 6.2.2.3 주요 설정 방법
+#### 5.2.2.3 주요 설정 방법
 
 네이버 개발자센터와 톡톡파트너센터에서 네이버 로그인 애플리케이션과 톡톡 계정을 연결할 수 있습니다. 두 센터 중 한 곳에서만 연결해도 연결 정보가 연동되어 노출됩니다.
 
 **1) 네이버 개발자센터에서 톡톡 계정 연결하기**
 
-![img_talktalk_channel.png](./images/img_talktalk_channel.png)
+![img_naverid_35](./images/img_naverid_35.png)
 
 * 1. API 설정 > ‘네이버 로그인 플러스’ > ‘네이버 톡톡 연결 및 서비스 노출 설정’ 영역에서 네이버 톡톡 연결하기 버튼을 클릭합니다.
 * 2. 톡톡 간편연결 팝업에서 톡톡 계정을 선택합니다. 
@@ -1695,7 +1739,7 @@ curl  -XGET "https://openapi.naver.com/v1/nid/agreement" \
 
 **2) 톡톡파트너센터에서 로그인 애플리케이션 연결하기**
 
-![img_talktalk_center.png](./images/img_talktalk_center.png)
+![img_naverid_36](./images/img_naverid_36.png)
 
 * 1. 톡톡파트너센터 > 설정 > 서비스 연결 메뉴에 접속합니다.
 * 2. 서비스 연결 버튼을 클릭합니다.
@@ -1703,4 +1747,248 @@ curl  -XGET "https://openapi.naver.com/v1/nid/agreement" \
 * 4. 연결할 로그인 애플리케이션을 선택 후 추가 버튼을 클릭합니다.
 * 5. 네이버 로그인 애플리케이션과 톡톡계정 연결이 완료됩니다. 
 * 6. 연결된 로그인 애플리케이션 정보를 확인합니다.
+
+## 5.3 네이버앱 스킴 로그인
+
+### 5.3.1 개요
+
+네이버앱 스킴 로그인은 가맹점앱의 인앱 브라우저에서 기존 ID/PW 입력 방식 대신 '네이버 앱으로 자동로그인' 버튼을 눌러 로그인하는 기능입니다.
+
+네이버앱에 로그인된 계정 정보를 활용하므로 사용자에게 더 편리한 UX를 제공할 수 있습니다.
+
+### 5.3.2 적용 범위
+
+네이버앱 스킴 로그인은 아래 환경에서 동작합니다.
+
+#### 5.3.2.1 Android의 적용 범위
+
+* 지원되는 크로미움 기반 모바일 브라우저
+  + 구글 크롬
+  + 삼성 인터넷 브라우저
+  + 네이버 웨일 브라우저
+* 애플리케이션 개발 시
+  + Custom Tabs
+  + android.webkit.WebView
+  + 스킴 예외 처리 필요 (코드 연동 가이드 참고)
+* 네이버페이 결제 연동 시
+  + 스킴 예외 처리 필요 (코드 연동 가이드 참고)
+  + JavaScript SDK 사용 시: `useNaverAppLogin: true` 설정 시 활성화
+  + JavaScript SDK 미사용 시: `appscheme=true` 파라미터 추가 시 활성화
+  + [네이버페이 개발자 센터 바로가기 >](https://developers.pay.naver.com/)
+
+#### 5.3.2.2 iOS의 적용 범위
+
+* 모든 모바일 브라우저
+* 네이버페이 결제 연동 시
+  + 결제 URL에 `callbackurl={scheme}` 파라미터를 추가하면 로그인 성공·실패 이후 해당 앱을 호출합니다.
+  + [네이버페이 개발자 센터 바로가기 >](https://developers.pay.naver.com/)
+
+### 5.3.3 동작 순서
+
+네이버 스킴 로그인의 동작 순서를 단계별로 설명합니다.
+
+#### 5.3.3.1 로그인 요청 페이지
+
+가맹점앱에서 결제를 시도할 경우 다양한 결제 수단이 제시됩니다. 그 중 네이버페이를 사용하려면 네이버 회원 인증이 필요합니다.
+
+<img src="./images/img_naverid_37.png" width="300">
+
+#### 5.3.3.2 로그인 페이지(가맹점앱)
+
+네이버 로그인 페이지의 ID/PW 입력창 외에 [네이버 앱으로 자동 로그인] 버튼이 활성화됩니다. 버튼을 클릭하면 아래의 커스텀 스킴이 호출되어 네이버앱을 통한 로그인이 시도됩니다.
+
+**Android**
+
+```
+nidlogin://access.naver.com?session={session_id}&callback={callback_url}
+```
+
+**iOS**
+
+```
+naversearchthirdlogin://access.naver.com?session={session_id}&callbackurl={callback_url}
+```
+
+<img src="./images/img_naverid_38.png" width="300">
+
+#### 5.3.3.3 로그인 화면(네이버앱)
+
+커스텀 스킴으로 네이버앱에 로그인이 시도되면 현재 네이버앱의 로그인 상태에 따라 다음과 같이 처리됩니다.
+
+**a) 네이버앱에 로그인되어 있지 않은 경우**
+
+네이버앱에 이전에 로그인한 적이 없거나, 로그아웃 시 간편로그인 토큰을 삭제한 경우입니다. 네이버앱의 로그인 화면에서 ID/PW를 입력하여 로그인합니다.
+
+로그인 성공 시 네이버앱도 로그인 상태가 되며 간편로그인 계정으로 등록됩니다. 이후 로그인부터는 간편로그인 계정을 선택해 로그인 할 수 있습니다.
+
+<img src="./images/img_naverid_39.png" width="300">
+
+**b) 네이버앱에 로그아웃된 경우**
+
+이전에 네이버앱에 로그인한 적이 있고, 로그아웃 시 간편로그인 토큰을 유지한 경우입니다. 기존 간편로그인 계정을 선택하거나 [다른 아이디로] 기능으로 새로운 ID/PW를 입력하여 로그인할 수 있습니다.
+
+<img src="./images/img_naverid_40.png" width="300">
+
+**c) 네이버앱에 로그인되어 있는 경우**
+
+로그인된 계정이 1개이면 선택 화면 없이 바로 로그인 확인 화면이 노출됩니다. 로그인된 계정이 2개 이상이면 계정을 선택할 수 있는 화면이 노출됩니다.
+
+계정을 선택하거나 [다른 아이디로] 기능을 이용하여 로그인해도 네이버앱에 로그인된 계정 정보는 변경되지 않습니다.
+
+#### 5.3.3.4 로그인 확인화면(네이버앱)
+
+네이버앱에서 로그인 정보를 성공적으로 가져오면 사용자에게 로그인 정보를 제시합니다. 사용자는 확인 화면에 제시된 정보를 확인하여 의도한 로그인 시도인지 최종적으로 확인합니다.
+
+<img src="./images/img_naverid_41.png" width="300">
+
+#### 5.3.3.5 로그인 성공화면(가맹점앱)
+
+인증에 성공하면 인증 정보를 포함하여 타겟 페이지가 로딩됩니다. 스킴을 통해 callback URL이 전달된 경우 해당 URL이 로드됩니다. 전달되지 않은 경우 웹페이지 내 폴링을 통해 자동 갱신됩니다.
+
+<img src="./images/img_naverid_42.png" width="300">
+
+### 5.3.4 코드 연동 가이드
+
+#### 5.3.4.1 Android
+
+가맹점앱의 In-app WebView에서 `http(s)` 이외의 스킴을 처리할 수 있도록 설정이 필요합니다.
+
+대부분의 WebView 앱은 이미 커스텀 스킴 처리가 구현되어 있어 별도 처리가 필요 없을 수 있습니다. [네이버 앱으로 자동로그인] 버튼 클릭 시 반응이 없거나 WebView에 오류 화면이 표시된다면 아래 가이드를 참고하여 커스텀 스킴 처리를 추가하시기 바랍니다.
+
+{% raw %}
+```java
+public class MainActivity extends AppCompatActivity {
+    private WebView webView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        webView = findViewById(R.id.webView);
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebViewClient(new MyWebViewClient());
+        webView.loadUrl("https://nid.naver.com");
+    }
+
+    private class MyWebViewClient extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            Uri uri = Uri.parse(url);
+            String scheme = uri.getScheme();
+            if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+                // {{{ Handle unknown scheme
+                try {
+                    Intent intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                    if (intent.resolveActivity(getPackageManager()) != null) {
+                        startActivity(intent);
+                        return true;
+                    }
+                } catch (URISyntaxException e) {
+                    e.printStackTrace();
+                }
+                // }}} Handle unknown scheme
+            }
+            return super.shouldOverrideUrlLoading(view, url);
+        }
+    }
+}
+```
+{% endraw %}
+
+커스텀 스킴을 처리하기 위한 최소한의 코드입니다.
+
+* WebView에 `setWebChromeClient()`, `setWebViewClient()`를 설정해야 합니다.
+* Custom WebViewClient의 `shouldOverrideUrlLoading()`을 오버라이딩합니다. `http(s)` 이외의 스킴 URL인 경우 Intent를 구성하여 `startActivity()`를 호출해야 합니다.
+
+Target API 30 이상인 경우 `AndroidManifest.xml`에 아래 항목을 추가해야 합니다.
+
+```xml
+<queries>
+    <package android:name="com.nhn.android.search"/>
+</queries>
+```
+
+#### 5.3.4.2 iOS
+
+가맹점앱의 WebView에서 `http(s)` 이외의 스킴 이동을 차단하고 있지는 않은지 확인이 필요합니다. 네이버앱 스킴 로그인은 웹 페이지에서 다음과 같은 커스텀 스킴으로 네이버앱을 호출하는 방식으로 동작합니다.
+
+```
+naversearchthirdlogin://...
+```
+
+`WKWebView`는 보안상의 이유로 허용되지 않은 스킴으로의 이동을 **기본적으로 차단(조용히 무시)** 합니다. 결과적으로 [네이버 앱으로 자동로그인] 버튼을 눌러도 아무 동작이 일어나지 않게 됩니다. 다음 두 가지 설정이 모두 필요합니다.
+
+##### (1) `WKNavigationDelegate` 구현 — 커스텀 스킴을 외부 앱으로 전달
+
+`decidePolicyFor navigationAction:`에서 URL 스킴을 확인해, `http` / `https` 이외의 경우 `UIApplication.open(_:)`으로 시스템에 넘겨주면 네이버앱이 호출됩니다.
+
+```swift
+import UIKit
+import WebKit
+
+final class WebViewController: UIViewController {
+    private let webView: WKWebView = {
+        let webView = WKWebView()
+        return webView
+    }()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        webView.navigationDelegate = self // ← 반드시 설정
+        // ... webView layout / load ...
+    }
+}
+
+// MARK: - WKNavigationDelegate
+extension WebViewController: WKNavigationDelegate {
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction,
+        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+        guard let url = navigationAction.request.url else {
+            decisionHandler(.allow)
+            return
+        }
+        // http / https / about 은 웹뷰가 로드
+        switch url.scheme?.lowercased() {
+        case "http", "https", "about":
+            decisionHandler(.allow)
+            return
+        default:
+            break
+        }
+        // 외 스킴(naversearchthirdlogin 등)은 외부 앱으로 전달
+        if UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url, options: [:]) { success in
+                if !success {
+                    // 필요 시 폴백 처리 (App Store 이동 등)
+                }
+            }
+            decisionHandler(.cancel)
+            return
+        }
+        // 네이버앱이 설치되어 있지 않은 경우 등 필요시 App Store 유도
+        if url.scheme?.lowercased() == "naversearchthirdlogin",
+           let appStoreURL = URL(string: "itms-apps://itunes.apple.com/app/id393499958") {
+            UIApplication.shared.open(appStoreURL)
+        }
+        decisionHandler(.cancel)
+    }
+}
+```
+
+##### (2) `Info.plist` — `LSApplicationQueriesSchemes`에 스킴 등록
+
+iOS 9 이후 `UIApplication.canOpenURL(_:)`은 `Info.plist`에 선언된 스킴에 대해서만 정확한 결과를 반환합니다. 누락하면 네이버앱이 설치되어 있어도 항상 `false`를 반환해 외부 앱 호출이 동작하지 않습니다.
+
+```xml
+<key>LSApplicationQueriesSchemes</key>
+<array>
+    <string>naversearchthirdlogin</string>
+</array>
+```
+
+> App Store 이동을 위한 `itms-apps` 스킴은 별도 등록 없이 `canOpenURL`이 `true`를 반환합니다.
 
