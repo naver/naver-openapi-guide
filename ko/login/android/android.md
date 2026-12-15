@@ -1,18 +1,22 @@
 # Android
 
-해당 문서는 네이버 아이디 로그인 Android SDK(이하 네아로SDK)의 최신 버전에 대한 가이드를 제공합니다.
+해당 문서는 네이버 아이디 로그인 Android SDK(이하 네아로SDK) 최신 버전(v6.0.0)에 대한 가이드를 제공합니다.
+
 네아로SDK는 서드파티 애플리케이션에서 네이버 로그인이 제공하는 로그인, 로그아웃, 토큰 관리 등의 기능을 쉽게 구현할 수 있게 합니다.
 <div class="con">
     <div class="buttons2">
         <a class="btn_b_hi3" href="https://github.com/naver/naveridlogin-sdk-android">라이브러리 및 샘플앱 보기 &gt;</a>
         <a class="btn_b_hi3" href="https://github.com/naver/naveridlogin-sdk-android/issues">이슈 등록 &gt;</a>
         <a class="btn_b_hi3" href="https://developers.naver.com/apps/#/register?api=nvlogin">오픈 API 이용 신청 &gt;</a>
+        <a class="btn_b_hi3" href="https://github.com/naver/naveridlogin-sdk-android/wiki">이전 버전 가이드 보기 &gt;</a>
     </div>
 </div>
 
 라이브러리 및 샘플앱 보기를 통해 소스코드를 확인할 수 있습니다. 문의사항이 있다면 Github Issue를 등록해주세요.
 
 '네이버 아이디로 로그인'을 구현하기 전 오픈 API 이용 신청을 먼저 진행해주세요.
+
+v6.0.0 미만 버전의 가이드는 이전 버전 가이드 보기를 통해 확인할 수 있습니다.
 
 아래 네아로SDK 적용 예제는 Kotlin으로 작성되었습니다. 개발 시 참고 부탁드립니다.
 
@@ -22,24 +26,22 @@
 
 | 구분 | API | 내용 |
 |:--|:--|:--|
-| 변경 | `NaverIdLoginSDK` · `NidOAuthLogin()` | `NidOAuth`로 대체 (deprecated) |
-| 변경 | `NidOAuthLoginButton` | `NidLoginButton`으로 대체 (deprecated) |
-| 변경 | `NidOAuth.initialize()` | `clientSecret` 제거, `redirectUri`(선택) 추가 — `initialize(context, clientId, clientName, redirectUri = null, callback = null)` |
-| 변경 | `NidOAuth.requestLogin()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
-| 변경 | `NidOAuth.repromptPermissions()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
-| 변경 | `NidLoginButton.setOAuthLogin()` | 콜백이 `NidOAuthCallback` → `NidLoginCallback`, `scopes` · `nonce` 파라미터 추가 |
-| 변경 | `NidOAuth.getUserProfile()` · `getUserProfileMap()` | `accessToken` 파라미터 추가 |
-| 변경 | `NidOAuthLoginState` | 패키지 `com.navercorp.nid.oauth.domain.enum` → `com.navercorp.nid.oauth.domain.vo`, `NEED_REFRESH_TOKEN` 제거 |
-| 변경 | `NidOAuthBehavior` · `LoginBehavior` | 패키지 `com.navercorp.nid.oauth.domain.enum` → `com.navercorp.nid.oauth.domain.vo` |
-| 변경 | `NidOAuthErrorCode` | `CLIENT_ERROR_NO_CLIENTSECRET` 제거, `INVALID_STATE` · `INVALID_NONCE` · `INVALID_ID_TOKEN` 추가 |
-| 신규 | `NidOAuth.requestAuthorizationCode()` | 인가 코드만 요청하는 Intent 반환(네아로SDK는 토큰을 발급·저장하지 않음) |
-| 신규 | `NidLoginCallback` · `LoginResult` | 로그인 결과 콜백과 결과 객체(`accessToken`, `idToken`) |
-| 신규 | `NidScope` | `Profile` · `OpenID` · `Custom(value)` |
-| 신규 | `IdToken` | ID 토큰(`rawValue`, `claims`, `nonce`, `expiresAt`, `isExpired`). 서명은 검증하지 않음 |
-| 신규 | `AuthorizationCodeResult` | `authorizationCode`, `codeVerifier`, `redirectUri`, `nonce` |
-| 신규 | `Intent.toLoginResult()` · `Intent.toAuthorizationCodeResult()` | `ActivityResultLauncher` 결과에서 로그인 결과 · 인가 코드 결과를 꺼내는 확장 함수 |
+| 변경 | `NidOAuth.initialize()` | clientSecret 제거, redirectUri(선택) 추가|
+| 변경 | `NidOAuth.requestLogin()` | 콜백이 NidOAuthCallback → NidLoginCallback, scopes · nonce 파라미터 추가 |
+| 변경 | `NidOAuth.repromptPermissions()` | 콜백이 NidOAuthCallback → NidLoginCallback, scopes · nonce 파라미터 추가 |
+| 변경 | `NidLoginButton.setOAuthLogin()` | 콜백이 NidOAuthCallback → NidLoginCallback, scopes · nonce 파라미터 추가 |
+| 변경 | `NidOAuth.getUserProfile()` · `getUserProfileMap()` | accessToken 파라미터 추가 |
+| 변경 | `NidOAuthLoginState` | 패키지 com.navercorp.nid.oauth.domain.enum → com.navercorp.nid.oauth.domain.vo 변경, NEED_REFRESH_TOKEN 제거 |
+| 변경 | `NidOAuthBehavior` · `LoginBehavior` | 패키지 com.navercorp.nid.oauth.domain.enum → com.navercorp.nid.oauth.domain.vo 변경 |
+| 변경 | `NidOAuthErrorCode` | CLIENT_ERROR_NO_CLIENTSECRET 제거, INVALID_STATE · INVALID_NONCE · INVALID_ID_TOKEN 추가 |
+| 신규 | `NidOAuth.requestAuthorizationCode()` | 인가 코드만 요청하는 Intent 반환(네아로SDK는 토큰을 발급/저장하지 않음) |
+| 신규 | `NidLoginCallback` · `LoginResult` | 로그인 결과 콜백과 결과 객체(accessToken, idToken) |
+| 신규 | `NidScope` | Profile · OpenID · Custom(value) |
+| 신규 | `IdToken` | ID 토큰(rawValue, claims, nonce, expiresAt, isExpired). 서명은 검증하지 않음 |
+| 신규 | `AuthorizationCodeResult` | authorizationCode, codeVerifier, redirectUri, nonce |
+| 신규 | `Intent.toLoginResult()` / `Intent.toAuthorizationCodeResult()` | ActivityResultLauncher 결과에서 로그인 결과 / 인가 코드 결과를 꺼내는 확장 함수 |
 | 제거 | `NidOAuth.getRefreshToken()` | — |
-| 제거 | `NidOAuthLogin().callRefreshAccessTokenApi()` | 접근 토큰이 만료되면 다시 로그인 |
+| 제거 | `NidOAuthLogin().callRefreshAccessTokenApi()` | 접근 토큰이 만료되면 다시 로그인하도록 동작 |
 
 이전에 사용하는 SDK 버전에 따라 수정 범위가 변경될 수 있습니다. 아래 상세 가이드 참고 부탁드립니다.
 
@@ -49,6 +51,9 @@
 - [1.1. 요구사항](#1-1--요구사항)
 - [1.2. 안드로이드용 네아로SDK 구성](#1-2--안드로이드용-네아로sdk-구성)
 - [1.3. 개발 환경 설정](#1-3--개발-환경-설정)
+- [1.4. 개발자센터 설정](#1-4--개발자센터-설정)
+  - [1.4.1. 서명 인증서 지문 등록](#1-4-1--서명-인증서-지문-등록)
+  - [1.4.2. 서명 인증서 지문 확인 방법](#1-4-2--서명-인증서-지문-확인-방법)
 
 ### 2. 기본 기능
 - [2.1. SDK 초기화](#2-1--sdk-초기화)
@@ -153,6 +158,61 @@ implementation 'com.squareup.moshi:moshi-kotlin:1.15.2'
 implementation 'com.squareup.okhttp3:logging-interceptor:4.2.1'
 implementation 'com.airbnb.android:lottie:3.1.0'
 ```
+
+### 1.4. 개발자센터 설정
+
+#### 1.4.1. 서명 인증서 지문 등록
+v6.0.0부터는 네이버 개발자센터의 애플리케이션 정보에 Android 패키지 이름과 함께 서명 인증서의 SHA-256 지문을 등록해야 합니다. 등록하지 않은 서명 인증서로 서명한 애플리케이션은 로그인에 실패할 수 있습니다.
+
+SHA-256 지문은 아래와 같이 `:`로 구분된 16진수 형식입니다.
+
+```
+// 예시
+AA:BB:CC:...:EE:FF
+```
+
+> **주의: 빌드 환경별 등록** <br/>
+> 서명 인증서는 빌드 환경마다 다를 수 있습니다. debug / release 등 서로 다른 키스토어로 서명한다면 각 환경의 SHA-256 지문을 모두 등록해야 합니다. <br/>
+> Google Play 앱 서명을 사용하면 Play 스토어로 배포된 애플리케이션은 Google이 관리하는 앱 서명 키로 다시 서명됩니다. 이 경우 업로드 키가 아닌 **앱 서명 키 인증서**의 SHA-256 지문을 등록해야 합니다.
+
+#### 1.4.2. 서명 인증서 지문 확인 방법
+
+**keytool로 확인**
+
+JDK에 포함된 keytool로 키스토어의 SHA-256 지문을 확인할 수 있습니다.
+
+```
+# debug 키스토어 (macOS · Linux)
+keytool -list -v -alias androiddebugkey -keystore ~/.android/debug.keystore
+
+# debug 키스토어 (Windows)
+keytool -list -v -alias androiddebugkey -keystore %USERPROFILE%\.android\debug.keystore
+
+# release 키스토어
+keytool -list -v -alias {키 별칭} -keystore {키스토어 경로}
+```
+
+비밀번호 입력 요청 시 debug 키스토어는 `android`를 입력합니다.
+
+출력 결과의 `SHA256` 값을 등록합니다.
+
+```
+Certificate fingerprints:
+     SHA1: ...
+     SHA256: AA:BB:CC:...:EE:FF
+```
+
+**Gradle signingReport로 확인**
+
+프로젝트 루트에서 아래 명령을 실행하면 빌드 변형(variant)별 서명 정보를 확인할 수 있습니다.
+
+```
+./gradlew signingReport
+```
+
+**Google Play Console에서 확인**
+
+Google Play 앱 서명을 사용하는 경우 Play Console에서 앱 서명 키 인증서의 SHA-256 지문을 확인할 수 있습니다. 확인 방법은 Play Console 고객센터의 [Play 앱 서명 사용하기](https://support.google.com/googleplay/android-developer/answer/9842756)를 참고 부탁드립니다.
 
 ## 2. 기본 기능
 ### 2.1. SDK 초기화
@@ -612,7 +672,7 @@ https://example.com/oauth2redirect
 ]
 ```
 
-자세한 내용은 Android 개발자 문서의 [Android 앱 링크 확인](https://developer.android.com/training/app-links/verify-android-applinks)을 참고 부탁드립니다.
+서명 인증서의 SHA-256 지문 확인 방법은 [1.4.2. 서명 인증서 지문 확인 방법](#1-4-2--서명-인증서-지문-확인-방법)을 참고합니다.
 
 ##### 3.3.3. AndroidManifest.xml에 앱 링크 intent-filter 추가
 애플리케이션의 AndroidManifest.xml에 네아로SDK의 `NidOAuthCustomTabActivity`가 앱 링크 주소를 받을 수 있도록 intent-filter를 추가합니다.
