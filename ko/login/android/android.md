@@ -126,7 +126,6 @@ v6.0.0에서 변경된 API는 다음과 같습니다.
 gradle 스크립트에 아래와 같이 추가하시면 사용할 수 있습니다.
 
 ```kts
-# kts
 implementation("com.navercorp.nid:oauth:6.0.0")
 ```
 
