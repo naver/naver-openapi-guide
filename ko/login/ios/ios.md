@@ -24,28 +24,28 @@
 
 > **참고**<br>
 >
-> 이 문서는 네아로 SDK 6.0.0 이상 버전을 기준으로 작성되었습니다. 5.x.x 버전은 [iOS 5.x.x 가이드](/docs/login/ios/ios-v5.md)를 참고해주세요.
+> 이 문서는 네아로 SDK 6.0.0 이상 버전을 기준으로 작성되었습니다. 5.x.x 버전은 [iOS 5.x.x 가이드](ios-v5.md)를 참고해주세요.
 >
-> 5.x.x에서 6.0.0으로 업데이트한다면 [16. 5.x.x에서 6.0.0으로 마이그레이션](/docs/login/ios/ios.md#16--5-x-x에서-6-0-0으로-마이그레이션)을 확인해주세요.
+> 5.x.x에서 6.0.0으로 업데이트한다면 [16. 5.x.x에서 6.0.0으로 마이그레이션](#16--5-x-x에서-6-0-0으로-마이그레이션)을 확인해주세요.
 
 ## 목차
 
-- [1. 요구 사항](/docs/login/ios/ios.md#1--요구-사항)
-- [2. 네이버 아이디로 로그인 SDK 구성](/docs/login/ios/ios.md#2--네이버-아이디로-로그인-sdk-구성)
-- [3. 개발 환경 설정](/docs/login/ios/ios.md#3--개발-환경-설정)
-- [4. 개발자센터 설정](/docs/login/ios/ios.md#4--개발자센터-설정)
-- [5. Info.plist 설정](/docs/login/ios/ios.md#5--info-plist-설정)
-- [6. 기본 설정](/docs/login/ios/ios.md#6--기본-설정)
-- [7. 로그인](/docs/login/ios/ios.md#7--로그인)
-- [8. OpenID Connect (선택)](/docs/login/ios/ios.md#8--openid-connect-선택)
-- [9. 접근 토큰 획득](/docs/login/ios/ios.md#9--접근-토큰-획득)
-- [10. 접근 토큰 재발급](/docs/login/ios/ios.md#10--접근-토큰-재발급)
-- [11. 로그아웃](/docs/login/ios/ios.md#11--로그아웃)
-- [12. 연동 해제](/docs/login/ios/ios.md#12--연동-해제)
-- [13. 재인증 및 재동의](/docs/login/ios/ios.md#13--재인증-및-재동의)
-- [14. 오픈 API 호출](/docs/login/ios/ios.md#14--오픈-api-호출)
-- [15. Universal Link 설정 (선택)](/docs/login/ios/ios.md#15--universal-link-설정-선택)
-- [16. 5.x.x에서 6.0.0으로 마이그레이션](/docs/login/ios/ios.md#16--5-x-x에서-6-0-0으로-마이그레이션)
+- [1. 요구 사항](#1--요구-사항)
+- [2. 네이버 아이디로 로그인 SDK 구성](#2--네이버-아이디로-로그인-sdk-구성)
+- [3. 개발 환경 설정](#3--개발-환경-설정)
+- [4. 개발자센터 설정](#4--개발자센터-설정)
+- [5. Info.plist 설정](#5--info-plist-설정)
+- [6. 기본 설정](#6--기본-설정)
+- [7. 로그인](#7--로그인)
+- [8. OpenID Connect (선택)](#8--openid-connect-선택)
+- [9. 접근 토큰 획득](#9--접근-토큰-획득)
+- [10. 접근 토큰 재발급](#10--접근-토큰-재발급)
+- [11. 로그아웃](#11--로그아웃)
+- [12. 연동 해제](#12--연동-해제)
+- [13. 재인증 및 재동의](#13--재인증-및-재동의)
+- [14. 오픈 API 호출](#14--오픈-api-호출)
+- [15. Universal Link 설정 (선택)](#15--universal-link-설정-선택)
+- [16. 5.x.x에서 6.0.0으로 마이그레이션](#16--5-x-x에서-6-0-0으로-마이그레이션)
 
 ## 1. 요구 사항
 
@@ -119,8 +119,8 @@ $ pod install
 
 | 항목 | 필수 여부 | 설명 |
 |---|---|---|
-| Bundle ID | Y | 애플리케이션의 Bundle ID. 최대 10개까지 등록할 수 있습니다.<br>Info.plist에는 `nidlogin.{Bundle ID}` 형식의 URL Scheme을 등록합니다. ([5.1 URL Scheme 등록](/docs/login/ios/ios.md#5-1-url-scheme-등록) 참고) |
-| Universal Link | N | Universal Link를 사용하는 애플리케이션만 입력합니다. 최대 5개까지 등록할 수 있습니다.<br>`https://` 로 시작하는 주소를 그대로 입력합니다. ([15. Universal Link 설정](/docs/login/ios/ios.md#15--universal-link-설정-선택) 참고) |
+| Bundle ID | Y | 애플리케이션의 Bundle ID. 최대 10개까지 등록할 수 있습니다.<br>Info.plist에는 `nidlogin.{Bundle ID}` 형식의 URL Scheme을 등록합니다. ([5.1 URL Scheme 등록](#5-1-url-scheme-등록) 참고) |
+| Universal Link | N | Universal Link를 사용하는 애플리케이션만 입력합니다. 최대 5개까지 등록할 수 있습니다.<br>`https://` 로 시작하는 주소를 그대로 입력합니다. ([15. Universal Link 설정](#15--universal-link-설정-선택) 참고) |
 
 > **참고**<br>
 >
@@ -182,7 +182,7 @@ func initialize(appName: String, clientId: String, universalLink: URL? = nil)
 |---|---|---|
 | appName | 네이버 앱의 로그인 화면에 표시할 애플리케이션 이름 | 직접 입력 |
 | clientId | 애플리케이션 등록 후 발급받은 클라이언트 아이디 | 애플리케이션 정보 |
-| universalLink | 네이버앱에서 서드파티 앱으로 돌아올 때 사용할 Universal Link (선택) | [15. Universal Link 설정](/docs/login/ios/ios.md#15--universal-link-설정-선택) 참고 |
+| universalLink | 네이버앱에서 서드파티 앱으로 돌아올 때 사용할 Universal Link (선택) | [15. Universal Link 설정](#15--universal-link-설정-선택) 참고 |
 
 예제 코드
 
@@ -286,7 +286,7 @@ WindowGroup {
 >
 > `handleURL()` 의 결과가 `false` 라면 네이버앱이 아닌 다른 앱에서 들어온 URL로 처리해야합니다.
 >
-> Universal Link를 사용한다면 Universal Link로 돌아온 URL도 `handleURL()`로 전달해야 합니다. [15. Universal Link 설정](/docs/login/ios/ios.md#15--universal-link-설정-선택)을 참고해주세요.
+> Universal Link를 사용한다면 Universal Link로 돌아온 URL도 `handleURL()`로 전달해야 합니다. [15. Universal Link 설정](#15--universal-link-설정-선택)을 참고해주세요.
 
 ## 7. 로그인
 
@@ -307,7 +307,7 @@ API가 호출되면, 네이버앱 혹은 인앱 브라우저를 통해 로그인
 
 `from` 파라미터에는 로그인 화면을 표시할 화면을 전달합니다. 생략하면 SDK에서 활성 윈도우를 찾아 화면을 노출합니다. 전달한 화면이 아직 표시되지 않은 상태라면 다른 화면으로 대체하지 않고 `presentationAnchorNotFound` 에러를 반환합니다.
 
-`scopes`와 `nonce` 파라미터는 [8. OpenID Connect](/docs/login/ios/ios.md#8--openid-connect-선택)를 참고해주세요.
+`scopes`와 `nonce` 파라미터는 [8. OpenID Connect](#8--openid-connect-선택)를 참고해주세요.
 
 `reauthenticate()`, `repromptPermissions()` 도 같은 방식으로 `from`, `scopes`, `nonce` 파라미터를 받습니다.
 
@@ -336,7 +336,7 @@ struct LoginResult {
 
 > **참고**<br>
 >
-> [NidError](/docs/login/ios/ios-api-reference.md#8--niderror)
+> [NidError](ios-api-reference.md#8--niderror)
 
 예제 코드
 
@@ -433,7 +433,7 @@ NidOAuth.shared.requestLogin(scopes: [.openid, .profile]) { result in
 
 > **참고**<br>
 >
-> [IDToken](/docs/login/ios/ios-api-reference.md#5--idtoken)
+> [IDToken](ios-api-reference.md#5--idtoken)
 
 ### 8.3 nonce 지정
 
@@ -460,7 +460,7 @@ var accessToken: AccessToken? { get }
 
 > **참고**<br>
 >
-> [AccessToken](/docs/login/ios/ios-api-reference.md#4--accesstoken)
+> [AccessToken](ios-api-reference.md#4--accesstoken)
 
 ## 10. 접근 토큰 재발급
 
@@ -477,7 +477,7 @@ func requestLogin(
 )
 ```
 
-로그인 화면 노출 없이 접근 토큰 갱신 기능이 필요한 서비스라면 [7.2 인가 코드 요청](/docs/login/ios/ios.md#7-2-인가-코드-요청-선택)을 참고해주세요.
+로그인 화면 노출 없이 접근 토큰 갱신 기능이 필요한 서비스라면 [7.2 인가 코드 요청](#7-2-인가-코드-요청-선택)을 참고해주세요.
 
 접근 토큰 유효 기간이 지났는지는 AccessToken 객체의 다음 속성으로 확인 가능합니다.
 
@@ -572,7 +572,7 @@ func reauthenticate(
 >
 > 사용자로 하여금 ID/PW를 입력하게 하고 싶다면, `LoginBehavior` 를 `inAppBrowser`로 설정해주세요.
 >
-> [인증 방식 설정](/docs/login/ios/ios.md#6-2-인증-방식-설정)
+> [인증 방식 설정](#6-2-인증-방식-설정)
 
 ### 13.2 사용자 재동의가 필요한 경우
 
@@ -606,7 +606,7 @@ func getUserProfile(
 
 > **참고**<br>
 >
-> [프로필 API 필드](/docs/login/profile/profile.md)
+> [프로필 API 필드](../profile/profile.md)
 
 예제 코드
 
@@ -695,7 +695,7 @@ func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
 
 > **참고**<br>
 >
-> Universal Link로 앱이 열리지 않으면 URL Scheme으로 돌아옵니다. Universal Link를 사용하더라도 [5.1 URL Scheme 등록](/docs/login/ios/ios.md#5-1-url-scheme-등록)은 해야 합니다.
+> Universal Link로 앱이 열리지 않으면 URL Scheme으로 돌아옵니다. Universal Link를 사용하더라도 [5.1 URL Scheme 등록](#5-1-url-scheme-등록)은 해야 합니다.
 >
 > `initialize()`에 전달한 주소가 개발자센터에 등록한 주소와 다르면 서버에서 오류가 발생합니다.
 
@@ -705,13 +705,13 @@ func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
 
 | 구분 | 할 일 | 참고 |
 |---|---|---|
-| 필수 | 개발자센터에서 `iOS(SDK v6.0.0 이상)` 환경 선택, Bundle ID 등록 | [4. 개발자센터 설정](/docs/login/ios/ios.md#4--개발자센터-설정) |
-| 필수 | Info.plist에 `nidlogin.$(PRODUCT_BUNDLE_IDENTIFIER)` URL Scheme 추가 | [5.1 URL Scheme 등록](/docs/login/ios/ios.md#5-1-url-scheme-등록) |
-| 필수 | `initialize()`에서 `clientSecret`, `urlScheme` 파라미터 제거 | [6.1 NidOAuth 초기화](/docs/login/ios/ios.md#6-1-nidoauth-초기화) |
-| 필수 | `refreshToken`을 사용하는 코드 제거 | [10. 접근 토큰 재발급](/docs/login/ios/ios.md#10--접근-토큰-재발급) |
-| 검토 | 네아로 로그인 이후에도 접근 토큰이 계속 필요하다면 서버에서 토큰 발급 | [7.2 인가 코드 요청](/docs/login/ios/ios.md#7-2-인가-코드-요청-선택) |
-| 선택 | ID 토큰 사용 | [8. OpenID Connect](/docs/login/ios/ios.md#8--openid-connect-선택) |
-| 선택 | Universal Link 사용 | [15. Universal Link 설정](/docs/login/ios/ios.md#15--universal-link-설정-선택) |
+| 필수 | 개발자센터에서 `iOS(SDK v6.0.0 이상)` 환경 선택, Bundle ID 등록 | [4. 개발자센터 설정](#4--개발자센터-설정) |
+| 필수 | Info.plist에 `nidlogin.$(PRODUCT_BUNDLE_IDENTIFIER)` URL Scheme 추가 | [5.1 URL Scheme 등록](#5-1-url-scheme-등록) |
+| 필수 | `initialize()`에서 `clientSecret`, `urlScheme` 파라미터 제거 | [6.1 NidOAuth 초기화](#6-1-nidoauth-초기화) |
+| 필수 | `refreshToken`을 사용하는 코드 제거 | [10. 접근 토큰 재발급](#10--접근-토큰-재발급) |
+| 검토 | 네아로 로그인 이후에도 접근 토큰이 계속 필요하다면 서버에서 토큰 발급 | [7.2 인가 코드 요청](#7-2-인가-코드-요청-선택) |
+| 선택 | ID 토큰 사용 | [8. OpenID Connect](#8--openid-connect-선택) |
+| 선택 | Universal Link 사용 | [15. Universal Link 설정](#15--universal-link-설정-선택) |
 
 초기화 코드는 다음과 같이 바꿉니다.
 

@@ -2,56 +2,56 @@
 
 ## 목차
 
-- [1. NidOAuth](/docs/login/ios/ios-api-reference.md#1--nidoauth)
-  - [Type Properties](/docs/login/ios/ios-api-reference.md#type-properties)
-    - [1.1. shared](/docs/login/ios/ios-api-reference.md#1-1--shared)
-  - [Instance Properties](/docs/login/ios/ios-api-reference.md#instance-properties)
-    - [1.2. accessToken](/docs/login/ios/ios-api-reference.md#1-2--accesstoken)
-  - [Instance Methods](/docs/login/ios/ios-api-reference.md#instance-methods)
-    - [1.3. initialize(appName:clientId:universalLink:)](/docs/login/ios/ios-api-reference.md#1-3--initializeappname:clientid:universallink:)
-    - [1.4. handleURL(_ url:)](/docs/login/ios/ios-api-reference.md#1-4--handleurl-url:)
-    - [1.5. setLoginBehavior(_:)](/docs/login/ios/ios-api-reference.md#1-5--setloginbehavior:)
-    - [1.6. requestLogin(from:scopes:nonce:callback:)](/docs/login/ios/ios-api-reference.md#1-6--requestloginfrom:scopes:nonce:callback:)
-    - [1.7. requestAuthorizationCode(from:scopes:nonce:callback:)](/docs/login/ios/ios-api-reference.md#1-7--requestauthorizationcodefrom:scopes:nonce:callback:)
-    - [1.8. logout()](/docs/login/ios/ios-api-reference.md#1-8--logout)
-    - [1.9. disconnect(callback:)](/docs/login/ios/ios-api-reference.md#1-9--disconnectcallback:)
-    - [1.10. getUserProfile(accessToken:callback:)](/docs/login/ios/ios-api-reference.md#1-10--getuserprofileaccesstoken:callback:)
-    - [1.11. reauthenticate(from:scopes:nonce:callback:)](/docs/login/ios/ios-api-reference.md#1-11--reauthenticatefrom:scopes:nonce:callback:)
-    - [1.12. repromptPermissions(from:scopes:nonce:callback:)](/docs/login/ios/ios-api-reference.md#1-12--repromptpermissionsfrom:scopes:nonce:callback:)
-    - [1.13. verifyAccessToken(_:callback:)](/docs/login/ios/ios-api-reference.md#1-13--verifyaccesstoken:callback:)
-  - [Type Aliases](/docs/login/ios/ios-api-reference.md#type-aliases)
-    - [1.14. LoginResultCompletion](/docs/login/ios/ios-api-reference.md#1-14--loginresultcompletion)
-- [2. LoginBehavior](/docs/login/ios/ios-api-reference.md#2--loginbehavior)
-  - [2.1. app](/docs/login/ios/ios-api-reference.md#2-1--app)
-  - [2.2. inAppBrowser](/docs/login/ios/ios-api-reference.md#2-2--inappbrowser)
-  - [2.3. appPreferredWithInAppBrowserFallback](/docs/login/ios/ios-api-reference.md#2-3--apppreferredwithinappbrowserfallback)
-- [3. LoginResult](/docs/login/ios/ios-api-reference.md#3--loginresult)
-  - [3.1. accessToken](/docs/login/ios/ios-api-reference.md#3-1--accesstoken)
-  - [3.2. idToken](/docs/login/ios/ios-api-reference.md#3-2--idtoken)
-- [4. AccessToken](/docs/login/ios/ios-api-reference.md#4--accesstoken)
-  - [4.1. tokenString](/docs/login/ios/ios-api-reference.md#4-1--tokenstring)
-  - [4.2. expiresAt](/docs/login/ios/ios-api-reference.md#4-2--expiresat)
-  - [4.3. isExpired](/docs/login/ios/ios-api-reference.md#4-3--isexpired)
-- [5. IDToken](/docs/login/ios/ios-api-reference.md#5--idtoken)
-  - [5.1. rawValue](/docs/login/ios/ios-api-reference.md#5-1--rawvalue)
-  - [5.2. claims](/docs/login/ios/ios-api-reference.md#5-2--claims)
-  - [5.3. nonce](/docs/login/ios/ios-api-reference.md#5-3--nonce)
-  - [5.4. expiresAt](/docs/login/ios/ios-api-reference.md#5-4--expiresat)
-  - [5.5. isExpired](/docs/login/ios/ios-api-reference.md#5-5--isexpired)
-- [6. AuthorizationCodeResult](/docs/login/ios/ios-api-reference.md#6--authorizationcoderesult)
-  - [6.1. authorizationCode](/docs/login/ios/ios-api-reference.md#6-1--authorizationcode)
-  - [6.2. codeVerifier](/docs/login/ios/ios-api-reference.md#6-2--codeverifier)
-  - [6.3. redirectURI](/docs/login/ios/ios-api-reference.md#6-3--redirecturi)
-  - [6.4. nonce](/docs/login/ios/ios-api-reference.md#6-4--nonce)
-- [7. NidScope](/docs/login/ios/ios-api-reference.md#7--nidscope)
-  - [7.1. profile](/docs/login/ios/ios-api-reference.md#7-1--profile)
-  - [7.2. openid](/docs/login/ios/ios-api-reference.md#7-2--openid)
-  - [7.3. custom(String)](/docs/login/ios/ios-api-reference.md#7-3--customstring)
-- [8. NidError](/docs/login/ios/ios-api-reference.md#8--niderror)
-  - [8.1. clientError(NidError.ClientErrorDetail)](/docs/login/ios/ios-api-reference.md#8-1--clienterrorniderror-clienterrordetail)
-  - [8.2. serverError(NidError.ServerErrorDetail)](/docs/login/ios/ios-api-reference.md#8-2--servererrorniderror-servererrordetail)
-  - [8.3. ClientErrorDetail](/docs/login/ios/ios-api-reference.md#8-3--clienterrordetail)
-  - [8.4. ServerErrorDetail](/docs/login/ios/ios-api-reference.md#8-4--servererrordetail)
+- [1. NidOAuth](#1--nidoauth)
+  - [Type Properties](#type-properties)
+    - [1.1. shared](#1-1--shared)
+  - [Instance Properties](#instance-properties)
+    - [1.2. accessToken](#1-2--accesstoken)
+  - [Instance Methods](#instance-methods)
+    - [1.3. initialize(appName:clientId:universalLink:)](#1-3--initializeappname:clientid:universallink:)
+    - [1.4. handleURL(_ url:)](#1-4--handleurl-url:)
+    - [1.5. setLoginBehavior(_:)](#1-5--setloginbehavior:)
+    - [1.6. requestLogin(from:scopes:nonce:callback:)](#1-6--requestloginfrom:scopes:nonce:callback:)
+    - [1.7. requestAuthorizationCode(from:scopes:nonce:callback:)](#1-7--requestauthorizationcodefrom:scopes:nonce:callback:)
+    - [1.8. logout()](#1-8--logout)
+    - [1.9. disconnect(callback:)](#1-9--disconnectcallback:)
+    - [1.10. getUserProfile(accessToken:callback:)](#1-10--getuserprofileaccesstoken:callback:)
+    - [1.11. reauthenticate(from:scopes:nonce:callback:)](#1-11--reauthenticatefrom:scopes:nonce:callback:)
+    - [1.12. repromptPermissions(from:scopes:nonce:callback:)](#1-12--repromptpermissionsfrom:scopes:nonce:callback:)
+    - [1.13. verifyAccessToken(_:callback:)](#1-13--verifyaccesstoken:callback:)
+  - [Type Aliases](#type-aliases)
+    - [1.14. LoginResultCompletion](#1-14--loginresultcompletion)
+- [2. LoginBehavior](#2--loginbehavior)
+  - [2.1. app](#2-1--app)
+  - [2.2. inAppBrowser](#2-2--inappbrowser)
+  - [2.3. appPreferredWithInAppBrowserFallback](#2-3--apppreferredwithinappbrowserfallback)
+- [3. LoginResult](#3--loginresult)
+  - [3.1. accessToken](#3-1--accesstoken)
+  - [3.2. idToken](#3-2--idtoken)
+- [4. AccessToken](#4--accesstoken)
+  - [4.1. tokenString](#4-1--tokenstring)
+  - [4.2. expiresAt](#4-2--expiresat)
+  - [4.3. isExpired](#4-3--isexpired)
+- [5. IDToken](#5--idtoken)
+  - [5.1. rawValue](#5-1--rawvalue)
+  - [5.2. claims](#5-2--claims)
+  - [5.3. nonce](#5-3--nonce)
+  - [5.4. expiresAt](#5-4--expiresat)
+  - [5.5. isExpired](#5-5--isexpired)
+- [6. AuthorizationCodeResult](#6--authorizationcoderesult)
+  - [6.1. authorizationCode](#6-1--authorizationcode)
+  - [6.2. codeVerifier](#6-2--codeverifier)
+  - [6.3. redirectURI](#6-3--redirecturi)
+  - [6.4. nonce](#6-4--nonce)
+- [7. NidScope](#7--nidscope)
+  - [7.1. profile](#7-1--profile)
+  - [7.2. openid](#7-2--openid)
+  - [7.3. custom(String)](#7-3--customstring)
+- [8. NidError](#8--niderror)
+  - [8.1. clientError(NidError.ClientErrorDetail)](#8-1--clienterrorniderror-clienterrordetail)
+  - [8.2. serverError(NidError.ServerErrorDetail)](#8-2--servererrorniderror-servererrordetail)
+  - [8.3. ClientErrorDetail](#8-3--clienterrordetail)
+  - [8.4. ServerErrorDetail](#8-4--servererrordetail)
 
 ## 1. NidOAuth
 
@@ -93,7 +93,7 @@ var accessToken: AccessToken? { get }
 
 **참고**
 
-[AccessToken](/docs/login/ios/ios-api-reference.md#4--accesstoken)
+[AccessToken](#4--accesstoken)
 
 ### Instance Methods
 
@@ -123,7 +123,7 @@ func initialize(appName: String, clientId: String, universalLink: URL? = nil)
 
 **참고**
 
-URL Scheme은 `nidlogin.{Bundle ID}`로 고정됩니다. Info.plist 설정은 [URL Scheme 등록](/docs/login/ios/ios.md#5-1-url-scheme-등록)을 참고해주세요.
+URL Scheme은 `nidlogin.{Bundle ID}`로 고정됩니다. Info.plist 설정은 [URL Scheme 등록](ios.md#5-1-url-scheme-등록)을 참고해주세요.
 
 #### 1.4. handleURL(_ url:)
 
@@ -173,7 +173,7 @@ func setLoginBehavior(_ behavior: LoginBehavior)
 
 **참고**
 
-[LoginBehavior](/docs/login/ios/ios-api-reference.md#2--loginbehavior)
+[LoginBehavior](#2--loginbehavior)
 
 #### 1.6. requestLogin(from:scopes:nonce:callback:)
 
@@ -211,7 +211,7 @@ func requestLogin(
 
 네아로 SDK는 갱신 토큰을 사용하지 않습니다. 접근 토큰이 만료된 경우 이 메서드를 호출하면 로그인 화면이 다시 표시됩니다.
 
-[LoginResultCompletion](/docs/login/ios/ios-api-reference.md#1-14--loginresultcompletion), [NidScope](/docs/login/ios/ios-api-reference.md#7--nidscope)
+[LoginResultCompletion](#1-14--loginresultcompletion), [NidScope](#7--nidscope)
 
 #### 1.7. requestAuthorizationCode(from:scopes:nonce:callback:)
 
@@ -247,7 +247,7 @@ func requestAuthorizationCode(
 
 **참고**
 
-[AuthorizationCodeResult](/docs/login/ios/ios-api-reference.md#6--authorizationcoderesult)
+[AuthorizationCodeResult](#6--authorizationcoderesult)
 
 #### 1.8. logout()
 
@@ -485,7 +485,7 @@ let accessToken: AccessToken
 
 **참고**
 
-[AccessToken](/docs/login/ios/ios-api-reference.md#4--accesstoken)
+[AccessToken](#4--accesstoken)
 
 #### 3.2. idToken
 
@@ -501,7 +501,7 @@ let idToken: IDToken?
 
 **참고**
 
-[IDToken](/docs/login/ios/ios-api-reference.md#5--idtoken)
+[IDToken](#5--idtoken)
 
 ## 4. AccessToken
 
