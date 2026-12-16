@@ -20,9 +20,9 @@ v6.0.0 미만 버전의 가이드는 이전 버전 가이드 보기를 통해 �
 
 아래 네아로SDK 적용 예제는 Kotlin으로 작성되었습니다. 개발 시 참고 부탁드립니다.
 
-> **v6.0.0 변경 사항** <br/>
-> 네아로SDK v6.0.0부터 PKCE(Proof Key for Code Exchange)와 OpenID Connect를 지원하며, 클라이언트 시크릿(client secret)과 갱신 토큰(refresh token)을 사용하지 않습니다. <br/>
-> v6.0.0에서 변경된 API는 다음과 같습니다.
+**v6.0.0 변경 사항** <br/>
+네아로SDK v6.0.0부터 PKCE(Proof Key for Code Exchange)와 OpenID Connect를 지원하며, 클라이언트 시크릿(client secret)과 갱신 토큰(refresh token)을 사용하지 않습니다. <br/>
+v6.0.0에서 변경된 API는 다음과 같습니다.
 
 | 구분 | API | 내용 |
 |:--|:--|:--|
@@ -125,11 +125,6 @@ v6.0.0 미만 버전의 가이드는 이전 버전 가이드 보기를 통해 �
 
 gradle 스크립트에 아래와 같이 추가하시면 사용할 수 있습니다.
 
-```groovy
-# groovy
-implementation 'com.navercorp.nid:oauth:6.0.0'
-```
-
 ```kts
 # kts
 implementation("com.navercorp.nid:oauth:6.0.0")
@@ -137,26 +132,26 @@ implementation("com.navercorp.nid:oauth:6.0.0")
 
 네아로SDK에서 사용하는 라이브러리는 다음과 같습니다. 필요에 따라 exclude 하여 사용하시면 됩니다.
 
-```groovy
-implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
-implementation 'org.jetbrains.kotlin:kotlin-parcelize-runtime:2.2.0'
-implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.0'
-implementation 'androidx.appcompat:appcompat:1.3.1'
-implementation 'androidx.legacy:legacy-support-core-utils:1.0.0'
-implementation 'androidx.browser:browser:1.4.0'
-implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
-implementation 'androidx.security:security-crypto:1.1.0-alpha06'
-implementation 'androidx.core:core-ktx:1.3.0'
-implementation 'androidx.fragment:fragment-ktx:1.3.6'
-implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.0'
-implementation 'androidx.lifecycle:lifecycle-process:2.9.3'
-implementation 'androidx.databinding:viewbinding:8.9.1'
-implementation 'androidx.datastore:datastore-preferences:1.1.7'
-implementation 'com.squareup.retrofit2:retrofit:2.9.0'
-implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
-implementation 'com.squareup.moshi:moshi-kotlin:1.15.2'
-implementation 'com.squareup.okhttp3:logging-interceptor:4.2.1'
-implementation 'com.airbnb.android:lottie:3.1.0'
+```kts
+implementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
+implementation("org.jetbrains.kotlin:kotlin-parcelize-runtime:2.2.0")
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.0")
+implementation("androidx.appcompat:appcompat:1.3.1")
+implementation("androidx.legacy:legacy-support-core-utils:1.0.0")
+implementation("androidx.browser:browser:1.4.0")
+implementation("androidx.constraintlayout:constraintlayout:1.1.3")
+implementation("androidx.security:security-crypto:1.1.0-alpha06")
+implementation("androidx.core:core-ktx:1.3.0")
+implementation("androidx.fragment:fragment-ktx:1.3.6")
+implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.0")
+implementation("androidx.lifecycle:lifecycle-process:2.9.3")
+implementation("androidx.databinding:viewbinding:8.9.1")
+implementation("androidx.datastore:datastore-preferences:1.1.7")
+implementation("com.squareup.retrofit2:retrofit:2.9.0")
+implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
+implementation("com.squareup.okhttp3:logging-interceptor:4.2.1")
+implementation("com.airbnb.android:lottie:3.1.0")
 ```
 
 ### 1.4. 개발자센터 설정
@@ -248,8 +243,6 @@ NidOAuth.initialize(context, {OAUTH_CLIENT_ID}, {OAUTH_CLIENT_NAME}, {REDIRECT_U
 1. `NidLoginButton` 네이버 로그인 버튼을 레이아웃에 추가하는 방법
 2. `NidOAuth.requestLogin()` 메서드를 직접 실행하는 방법
 3. `NidOAuth.requestAuthorizationCode()` 메서드로 인가 코드만 요청하고 토큰은 애플리케이션 서버에서 발급받는 방법
-
-<img src = "./images/img_naverid13.png" width = 300 />
 
 #### 2.2.1. NidLoginButton 객체로 버튼 추가
 `NidLoginButton` 객체로 네이버 로그인 버튼을 추가하는 방법은 다음과 같습니다.
